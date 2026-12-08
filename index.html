@@ -1,0 +1,2386 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="CGE1000 衝刺" />
+  <title>CGE1000 搭車極速衝刺網｜Reading & 150字 Summary 神器</title>
+  <style>
+    :root {
+      --bg-page: #f4f6fb;
+      --bg-card: #ffffff;
+      --bg-soft: #f0f4ff;
+      --bg-muted: #f8fafc;
+      --bg-input: #ffffff;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #94a3b8;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --accent-text: #ffffff;
+      --green-bg: #dcfce7;
+      --green-text: #166534;
+      --green-border: #22c55e;
+      --red-bg: #fee2e2;
+      --red-text: #991b1b;
+      --red-border: #ef4444;
+      --amber-bg: #fef3c7;
+      --amber-text: #92400e;
+      --amber-border: #f59e0b;
+      --purple-bg: #f3e8ff;
+      --purple-text: #6b21a8;
+      --purple-border: #a855f7;
+      --shadow: 0 6px 22px -6px rgba(15, 23, 42, 0.1);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-soft: #172554;
+      --bg-muted: #1e293b;
+      --bg-input: #0f172a;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #293548;
+      --border-strong: #475569;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-soft: rgba(56, 189, 248, 0.18);
+      --accent-text: #090d16;
+      --green-bg: rgba(22, 163, 74, 0.25);
+      --green-text: #86efac;
+      --green-border: #22c55e;
+      --red-bg: rgba(220, 38, 38, 0.25);
+      --red-text: #fca5a5;
+      --red-border: #ef4444;
+      --amber-bg: rgba(217, 119, 6, 0.25);
+      --amber-text: #fcd34d;
+      --amber-border: #f59e0b;
+      --purple-bg: rgba(147, 51, 234, 0.25);
+      --purple-text: #d8b4fe;
+      --purple-border: #a855f7;
+      --shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Noto Sans TC", "PingFang HK", sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      padding-bottom: 84px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input, textarea, select { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 0 14px; }
+
+    /* Sticky Top Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--bg-card);
+      border-bottom: 1.5px solid var(--border);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+    .topbar-inner { padding: 10px 14px 8px; max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+    .topbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .pill-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 10px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      background: var(--bg-muted); border: 1px solid var(--border); color: var(--text-main);
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .pill-btn:active { transform: scale(0.97); }
+    .pill-btn.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+    .pill-btn.green { background: var(--green-bg); color: var(--green-text); border-color: var(--green-border); }
+    .pill-btn.red { background: var(--red-bg); color: var(--red-text); border-color: var(--red-border); }
+    .pill-btn.amber { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); }
+
+    /* Progress Bar */
+    .progress-strip {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      background: var(--bg-muted); border: 1px solid var(--border);
+      border-radius: 10px; padding: 6px 10px; font-size: 12px;
+    }
+    .progress-track {
+      flex: 1; min-width: 120px; height: 9px; border-radius: 999px;
+      background: var(--border); overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.25s ease;
+    }
+
+    /* 4 Commute Tabs */
+    .nav-tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    }
+    @media (max-width: 640px) {
+      .nav-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+    .tab-btn {
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 8px 6px; border-radius: 11px; font-size: 12px; font-weight: 800;
+      background: var(--bg-muted); border: 1.5px solid var(--border); color: var(--text-sub);
+      text-align: center; transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--accent); color: var(--accent-text); border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(37,99,235,0.22);
+    }
+    .tab-badge {
+      font-size: 10px; padding: 1px 6px; border-radius: 99px;
+      background: rgba(255,255,255,0.24); font-weight: 800;
+    }
+    .tab-btn:not(.active) .tab-badge { background: var(--accent-soft); color: var(--accent); }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--bg-card); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 16px; margin-top: 14px;
+      box-shadow: var(--shadow);
+    }
+    .soft-box {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px;
+    }
+    .muted-box {
+      background: var(--bg-muted); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px;
+    }
+    .warn-box {
+      background: var(--amber-bg); color: var(--amber-text);
+      border: 1px solid var(--amber-border); border-radius: 12px; padding: 10px 12px; font-size: 13px;
+    }
+    .green-box {
+      background: var(--green-bg); color: var(--green-text);
+      border: 1.5px solid var(--green-border); border-radius: 12px; padding: 12px;
+    }
+    .red-box {
+      background: var(--red-bg); color: var(--red-text);
+      border: 1.5px solid var(--red-border); border-radius: 12px; padding: 12px;
+    }
+    .purple-box {
+      background: var(--purple-bg); color: var(--purple-text);
+      border: 1.5px solid var(--purple-border); border-radius: 12px; padding: 12px;
+    }
+
+    .buddy-bar {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: var(--bg-card); border: 1.5px solid var(--accent);
+      border-radius: 14px; padding: 10px 14px; margin-top: 12px;
+      font-size: 13px; font-weight: 700;
+    }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    /* Choice buttons for 1-hand commute tap */
+    .choice-btn {
+      width: 100%; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+      padding: 13px 14px; border-radius: 12px; font-size: 14px; font-weight: 600;
+      background: var(--bg-muted); border: 1.5px solid var(--border); color: var(--text-main);
+      margin-bottom: 8px; transition: all 0.12s;
+    }
+    .choice-btn:hover:not(:disabled) { border-color: var(--accent); }
+    .choice-btn.correct { background: var(--green-bg); color: var(--green-text); border-color: var(--green-border); }
+    .choice-btn.wrong { background: var(--red-bg); color: var(--red-text); border-color: var(--red-border); }
+
+    .letter-tag {
+      width: 26px; height: 26px; flex-shrink: 0; border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800; background: var(--bg-card); border: 1px solid var(--border);
+    }
+
+    /* Inputs */
+    .text-input, .text-area {
+      width: 100%; border-radius: 12px; padding: 11px 13px; font-size: 15px; font-weight: 600;
+      background: var(--bg-input); color: var(--text-main); border: 1.5px solid var(--border-strong);
+      transition: border-color 0.15s;
+    }
+    .text-input:focus, .text-area:focus {
+      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .primary-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 800;
+      background: var(--accent); color: var(--accent-text);
+      box-shadow: 0 4px 12px rgba(37,99,235,0.2);
+    }
+    .primary-btn:hover:not(:disabled) { background: var(--accent-hover); }
+    .secondary-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 700;
+      background: var(--bg-muted); border: 1.5px solid var(--border); color: var(--text-main);
+    }
+    .ai-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 15px; border-radius: 12px; font-size: 13px; font-weight: 800;
+      background: linear-gradient(135deg, #7c3aed, #2563eb); color: #ffffff;
+      box-shadow: 0 4px 14px rgba(124,58,237,0.25);
+    }
+
+    /* Spelling Diff tokens */
+    .diff-line {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px; line-height: 1.8; word-break: break-word;
+      padding: 10px; border-radius: 10px; background: var(--bg-card); border: 1px solid var(--border);
+    }
+    .tok-ok {
+      background: var(--green-bg); color: var(--green-text);
+      padding: 1px 4px; border-radius: 4px; font-weight: 700;
+    }
+    .tok-bad {
+      background: var(--red-bg); color: var(--red-text);
+      padding: 1px 4px; border-radius: 4px; font-weight: 700; text-decoration: line-through;
+    }
+    .tok-miss {
+      background: var(--amber-bg); color: var(--amber-text);
+      padding: 1px 4px; border-radius: 4px; font-weight: 700; border: 1px dashed var(--amber-border);
+    }
+
+    /* Word Bank Tap Chips */
+    .word-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 7px 11px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      background: var(--bg-card); border: 1.5px solid var(--border-strong); color: var(--text-main);
+    }
+    .word-chip.selected { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .word-chip:disabled { opacity: 0.3; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(15, 23, 42, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-card {
+      width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+      background: var(--bg-card); border: 1.5px solid var(--border);
+      border-radius: 18px; padding: 18px; box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+    }
+
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--bg-soft); font-weight: 800; }
+
+    .kbd-hint {
+      font-family: ui-monospace, monospace; font-size: 12px; padding: 2px 6px;
+      border-radius: 6px; background: var(--bg-muted); border: 1px solid var(--border);
+    }
+    .section-title { font-size: 16px; font-weight: 800; margin: 0 0 4px; }
+    .small-muted { font-size: 12px; color: var(--text-muted); }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .flex-between { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="brand">
+          <span style="font-size:22px;">🚀</span>
+          <div>
+            <div class="brand-title">CGE1000 搭車衝刺神器 · Assessment 3 & 4</div>
+            <div class="brand-sub">90分鐘閉卷無字典｜Reading 10% + 150字 Summary 20%（無須 Reference List・必練串字）</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="btnMistakeMode" class="pill-btn">📌 錯題特訓 (<span id="mistakeCountLabel">0</span>)</button>
+          <button type="button" id="btnAiModal" class="pill-btn">🤖 AI 批改設定</button>
+          <button type="button" id="btnBackupModal" class="pill-btn">💾 進度碼備份</button>
+          <button type="button" id="btnTheme" class="pill-btn">🌙 深色</button>
+        </div>
+      </div>
+
+      <div class="progress-strip">
+        <strong id="globalPctLabel" style="color:var(--accent);">總掌握 0%</strong>
+        <div class="progress-track"><div id="globalProgressFill" class="progress-fill" style="width:0%"></div></div>
+        <span id="globalCountsLabel" class="small-muted">0 / 0 題 · 串字嚴格核對</span>
+        <span id="autoSaveLabel" class="pill-btn green" style="padding:2px 8px;font-size:11px;">✓ 已儲存</span>
+      </div>
+
+      <nav class="nav-tabs" id="mainNav"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="buddyBanner" class="buddy-bar">
+      <span style="font-size:20px;">💬</span>
+      <div id="buddyText" style="flex:1;">搭緊車？呢個網站離線都用到！建議先刷 Tab 1「串字＋排雷」再練 Tab 2「被動／倒轉改寫」，最後背 Tab 4「4 步 150 字公式」！</div>
+    </div>
+
+    <div id="appRoot"></div>
+  </main>
+
+  <!-- Gemini BYOK Modal -->
+  <div id="aiModal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card">
+      <div class="flex-between">
+        <h3 style="margin:0;font-size:16px;font-weight:800;">🤖 方案 C：雙引擎批改（本地秒批 ＋ 選填 Gemini AI）</h3>
+        <button type="button" class="pill-btn" onclick="closeModal('aiModal')">✕ 關閉</button>
+      </div>
+      <div class="soft-box mt-3" style="font-size:13px;">
+        <strong>🛡️ 安全說明：</strong>唔填 Key 都 <strong>100% 正常使用</strong>（本地規則引擎＋防抄襲相似度＋學術禁字雷達＋紅綠逐字串字對比，搭車入隧道斷網零延遲！）。<br />
+        如果你想試用真 AI 按 <strong>CGE1000 Rubric (CILO 1/2/3)</strong> 逐字批改你寫嘅自由句子或 150 字 Summary，可以去 Google AI Studio 攞條免費 Key 貼入下面（<strong>只存在你部機瀏覽器 <code>localStorage</code></strong>，絕不上傳任何伺服器）。
+      </div>
+      <div class="mt-3">
+        <label style="display:block;font-size:12px;font-weight:800;margin-bottom:4px;">Gemini API Key（選填）：</label>
+        <input type="password" id="geminiKeyInput" class="text-input" placeholder="AIza..." />
+      </div>
+      <div class="mt-3">
+        <label style="display:block;font-size:12px;font-weight:800;margin-bottom:4px;">Gemini 模型選擇：</label>
+        <select id="geminiModelSelect" class="text-input">
+          <option value="gemini-2.5-flash">gemini-2.5-flash（預設・極速免費額度高）</option>
+          <option value="gemini-2.0-flash">gemini-2.0-flash（備援快速模型）</option>
+          <option value="gemini-2.5-pro">gemini-2.5-pro（精細文法診斷）</option>
+        </select>
+      </div>
+      <div id="aiModalStatus" class="mt-3" style="display:none;"></div>
+      <div class="chip-row mt-3">
+        <button type="button" id="btnSaveAiKey" class="primary-btn">儲存設定</button>
+        <button type="button" id="btnTestAiKey" class="secondary-btn">測試 API 連線</button>
+        <button type="button" id="btnClearAiKey" class="pill-btn red">清除 Key</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup / Progress Code Modal -->
+  <div id="backupModal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card">
+      <div class="flex-between">
+        <h3 style="margin:0;font-size:16px;font-weight:800;">💾 溫習進度碼同步 & 重設</h3>
+        <button type="button" class="pill-btn" onclick="closeModal('backupModal')">✕ 關閉</button>
+      </div>
+      <p class="small-muted mt-2">
+        目前儲存 Key：<code>CGE1000_SUMMARY_SPRINT_LOCKED</code>（網頁來源：<code id="originLabel"></code>）。手機／電腦切換溫書時可複製進度碼貼上同步！
+      </p>
+      <div class="chip-row mt-3">
+        <button type="button" id="btnCopyCode" class="primary-btn">📋 複製進度碼 (CGE1:...)</button>
+        <button type="button" id="btnResetAll" class="pill-btn red">🗑️ 清空溫習紀錄</button>
+      </div>
+      <div id="copyCodeOut" class="mt-2" style="display:none;">
+        <textarea id="copyCodeBox" class="text-area" rows="2" readonly style="font-size:11px;font-family:monospace;"></textarea>
+      </div>
+      <div class="mt-3">
+        <label style="display:block;font-size:12px;font-weight:800;margin-bottom:4px;">📥 貼上進度碼還原：</label>
+        <textarea id="pasteCodeInput" class="text-area" rows="2" placeholder="貼上 CGE1:... 字串"></textarea>
+        <div class="chip-row mt-2">
+          <button type="button" id="btnRestoreCode" class="secondary-btn">確認還原進度碼</button>
+        </div>
+        <div id="restoreStatus" class="mt-2" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const STORAGE_KEY = 'CGE1000_SUMMARY_SPRINT_LOCKED';
+    const AI_KEY_STORAGE = 'CGE1000_GEMINI_API_KEY_LOCAL';
+    const AI_MODEL_STORAGE = 'CGE1000_GEMINI_MODEL_LOCAL';
+
+    // ==================== 1. AUTHENTIC HANDOUT DATA ====================
+    // Tab 1: Academic Style, Phrasal Verbs, Hedging, Dummy Subjects, Plagiarism Judge
+    const TAB1_ITEMS = [
+      // --- Phrasal Verbs -> Formal Single Verbs (Lecture 4 p.30 + Summary core) ---
+      {
+        id: 't1-pv-1', cat: 'phrasal', catZh: '短語動詞轉正式字',
+        promptEn: 'Replace the phrasal verb: The committee will <u>look into</u> the policy impact.',
+        promptZh: '將短語動詞「look into」（調查）轉做一個字嘅正式學術動詞（小心拼寫！）',
+        targetWord: 'investigate',
+        accepted: ['investigate', 'examine'],
+        distractors: ['look for', 'check out', 'watch over'],
+        spellingHint: 'i _ v _ s _ i _ a _ e (11 letters)',
+        tipZh: 'Lecture 4 第 30 頁必考！Phrasal verb「look into」＝ examine / investigate。串字重點：in-vest-i-gate。',
+        exampleEn: 'The committee will investigate / examine the policy impact.'
+      },
+      {
+        id: 't1-pv-2', cat: 'phrasal', catZh: '短語動詞轉正式字',
+        promptEn: 'Replace the phrasal verb: Researchers tried to <u>find out</u> the root cause.',
+        promptZh: '將「find out」（找出／發現）轉做一個字嘅正式動詞。',
+        targetWord: 'discover',
+        accepted: ['discover', 'identify', 'determine'],
+        distractors: ['look up', 'make up', 'figure out'],
+        spellingHint: 'd _ s _ o _ e _ (8 letters) 或 i _ e _ t _ f _',
+        tipZh: 'Lecture 4 第 30 頁原題！「find out」唔好寫喺 Summary，改寫 discover 或 identify 即刻變學術！',
+        exampleEn: 'Researchers attempted to discover / identify the underlying cause.'
+      },
+      {
+        id: 't1-pv-3', cat: 'phrasal', catZh: '短語動詞轉正式字',
+        promptEn: 'Replace the phrasal verb: Living costs continue to <u>go up</u> rapidly.',
+        promptZh: '將「go up」（上升）轉做正式單字動詞。',
+        targetWord: 'increase',
+        accepted: ['increase', 'rise'],
+        distractors: ['climb up', 'move up', 'get up'],
+        spellingHint: 'i _ c _ e _ s _ (8 letters) 或 r _ s _',
+        tipZh: 'Lecture 4 第 30 頁原題：go up → increase / rise。注意「increase」後唔加 up！',
+        exampleEn: 'Living expenses continue to increase / rise rapidly.'
+      },
+      {
+        id: 't1-pv-4', cat: 'phrasal', catZh: '短語動詞轉正式字',
+        promptEn: 'Replace the phrasal verb: Official statistics <u>back up</u> the author’s claim.',
+        promptZh: '將「back up」（支持／佐證）轉做正式學術動詞。',
+        targetWord: 'support',
+        accepted: ['support', 'substantiate', 'corroborate'],
+        distractors: ['hold up', 'stand by', 'push up'],
+        spellingHint: 's _ p _ o _ t (7 letters)',
+        tipZh: 'Lecture 4 第 30 頁原題：back up → support（或高階字 substantiate）。',
+        exampleEn: 'Official data support the author’s argument.'
+      },
+      {
+        id: 't1-pv-5', cat: 'phrasal', catZh: '短語動詞轉正式字',
+        promptEn: 'Tutorial 4 Task 2a #6: Some suggestions <u>springing up from</u> the study will be presented.',
+        promptZh: 'Tutorial 4 原題！「springing up from」點樣寫先至係正式學術英文？',
+        targetWord: 'arising from',
+        accepted: ['arising from', 'resulting from', 'emerging from'],
+        distractors: ['springing up from', 'popping up from', 'coming out from'],
+        spellingHint: 'a _ i _ i _ g  f _ o _ (注意 arise 去 e 加 ing)',
+        tipZh: 'Tutorial 4 Task 2a 第 6 題必考！arise → arising（唔寫 e！千祈唔好串成 ariseing ❌）。',
+        exampleEn: 'Several recommendations arising from the research will be presented.'
+      },
+      {
+        id: 't1-pv-6', cat: 'phrasal', catZh: '短語動詞轉正式字',
+        promptEn: 'Replace the phrasal verb: Universities must <u>deal with</u> educational inequality.',
+        promptZh: '將 Summary 高頻字「deal with」（處理）轉做正式單字動詞（a 開頭）。',
+        targetWord: 'address',
+        accepted: ['address', 'resolve', 'tackle'],
+        distractors: ['fix up', 'cope with', 'sort out'],
+        spellingHint: 'a _ d _ e _ s (7 letters，兩個 d 兩個 s！)',
+        tipZh: 'Tutorial 5 範文與高頻替換：deal with → address（雙 d 雙 s！）或 resolve。',
+        exampleEn: 'Universities must address disparities in educational access.'
+      },
+      {
+        id: 't1-pv-7', cat: 'phrasal', catZh: '短語動詞轉正式字',
+        promptEn: 'Replace the phrasal verb: Scientists <u>carried out</u> an experiment on 200 adults.',
+        promptZh: '將「carried out」（進行研究／實驗）轉做一個字嘅過去式動詞（c 開頭）。',
+        targetWord: 'conducted',
+        accepted: ['conducted', 'performed'],
+        distractors: ['did out', 'made up', 'carried on'],
+        spellingHint: 'c _ n _ u _ t _ d (9 letters)',
+        tipZh: 'Summary/Essay 報告研究程序必用：carry out → conduct（注意時態要用過去式 conducted！）。',
+        exampleEn: 'Researchers conducted an experiment involving 200 adult participants.'
+      },
+
+      // --- Colloquial / Register Upgrades (Tutorial 4 Task 2a + Lecture 4 pp.29, 31) ---
+      {
+        id: 't1-reg-1', cat: 'register', catZh: '口語轉學術字',
+        promptEn: 'Tutorial 4 Task 2a #1: The government has made _____ (great ❌) progress in solving the problem.',
+        promptZh: 'Tutorial 4 原題！取代「great」嘅正式學術形容詞（c 開頭，指「相當大嘅」）。',
+        targetWord: 'considerable',
+        accepted: ['considerable', 'substantial', 'significant'],
+        distractors: ['great', 'huge', 'awesome'],
+        spellingHint: 'c _ n _ i _ e _ a _ l _ (12 letters: con-sider-able)',
+        tipZh: 'Tutorial 4 Task 2a 第 1 題＆Tutorial 5 範文都有用到 considerable！串字拆開記：consider + able。',
+        exampleEn: 'The government has made considerable progress in addressing the issue.'
+      },
+      {
+        id: 't1-reg-2', cat: 'register', catZh: '口語轉學術字',
+        promptEn: 'Tutorial 4 Task 2a #2: The researchers _____ (got ❌) excellent results in the experiment.',
+        promptZh: 'Tutorial 4 原題！取代口語「got」嘅正式過去式動詞（o 開頭，「獲得」）。',
+        targetWord: 'obtained',
+        accepted: ['obtained', 'achieved', 'recorded'],
+        distractors: ['got', 'gotten', 'grabbed'],
+        spellingHint: 'o _ t _ i _ e _ (8 letters，注意過去式 -ed！)',
+        tipZh: 'Tutorial 4 Task 2a 第 2 題：避開 get/got，用 obtain → obtained！另外句子本身仲將「We」刪咗。',
+        exampleEn: 'Excellent results were obtained in the experiment.'
+      },
+      {
+        id: 't1-reg-3', cat: 'register', catZh: '口語轉學術字',
+        promptEn: 'Tutorial 4 Task 2a #3a: The results of _____ (lots of ❌) tests have been encouraging.',
+        promptZh: 'Tutorial 4 & Lecture 4 必背！取代「lots of / a lot of」嘅正式單字（n 開頭）。',
+        targetWord: 'numerous',
+        accepted: ['numerous', 'multiple'],
+        distractors: ['lots of', 'a lot of', 'plenty of'],
+        spellingHint: 'n _ m _ r _ u _ (8 letters: numer + ous)',
+        tipZh: 'Tutorial 4 & Tutorial 5 Sample Answer 都有用「numerous」！小心勿寫成 *numberous ❌（無 b！）。',
+        exampleEn: 'The results of numerous tests have been encouraging.'
+      },
+      {
+        id: 't1-reg-4', cat: 'register', catZh: '口語轉學術字',
+        promptEn: 'Tutorial 4 Task 2a #3b: The results of numerous tests have been _____ (pretty good ❌).',
+        promptZh: 'Tutorial 4 原題！取代口語「pretty good」嘅正式形容詞（e 開頭，「令人鼓舞嘅」）。',
+        targetWord: 'encouraging',
+        accepted: ['encouraging', 'promising', 'favourable'],
+        distractors: ['pretty good', 'very nice', 'super good'],
+        spellingHint: 'e _ c _ u _ a _ i _ g (11 letters)',
+        tipZh: 'Tutorial 4 Task 2a 第 3 題原配搭：pretty good ❌ → encouraging ✅！',
+        exampleEn: 'The test outcomes have been encouraging.'
+      },
+      {
+        id: 't1-reg-5', cat: 'register', catZh: '口語轉學術字',
+        promptEn: 'Tutorial 4 Task 2a #4: A loss of jobs is one of the _____ (things ❌) that will happen.',
+        promptZh: 'Tutorial 4 原題！取代萬能懶字「things」嘅正式複數名詞（c 開頭，「後果」）。',
+        targetWord: 'consequences',
+        accepted: ['consequences', 'outcomes', 'results'],
+        distractors: ['things', 'stuff', 'matters'],
+        spellingHint: 'c _ n _ e _ u _ n _ e _ (12 letters，注意複數 -s！)',
+        tipZh: 'Tutorial 4 Task 2a 第 4 題：one of the 後面一定要加複數名詞 consequences！串字：con-sequ-ences。',
+        exampleEn: 'Unemployment is one of the consequences if the process is automated.'
+      },
+      {
+        id: 't1-reg-6', cat: 'register', catZh: '口語轉學術字',
+        promptEn: 'Tutorial 4 Task 2a #5: The relationship between management and workers is _____ (really ❌) important.',
+        promptZh: 'Tutorial 4 原題！取代口語副詞「really」（e 開頭）。',
+        targetWord: 'extremely',
+        accepted: ['extremely', 'highly', 'vitally'],
+        distractors: ['really', 'super', 'so'],
+        spellingHint: 'e _ t _ e _ e _ y (9 letters: extreme + ly，保留中間 e！)',
+        tipZh: '串字陷阱：extreme + ly 係 **extremely**，唔好唔記得中間個 e！',
+        exampleEn: 'Cooperation between management and staff is extremely important.'
+      },
+      {
+        id: 't1-reg-7', cat: 'register', catZh: '口語轉學術字',
+        promptEn: 'Lecture 4 Activity 2 #1: George was considered _____ (a bit ❌) conservative by his peers.',
+        promptZh: 'Lecture 4 p.31 Activity 2 原題！取代「a bit」（有點兒，s 開頭）。',
+        targetWord: 'somewhat',
+        accepted: ['somewhat', 'moderately', 'slightly'],
+        distractors: ['a bit', 'kind of', 'sort of'],
+        spellingHint: 's _ m _ w _ a _ (8 letters: some + what)',
+        tipZh: 'Lecture 4 第 31 頁 Activity 2：「a bit」係口語，學術作文請轉用 somewhat / moderately / slightly。',
+        exampleEn: 'George was considered somewhat conservative by his peers.'
+      },
+      {
+        id: 't1-reg-8', cat: 'register', catZh: '口語轉學術字',
+        promptEn: 'Lecture 4 Activity 2 #3: She achieved a _____ (big ❌) reduction in sugar intake.',
+        promptZh: 'Lecture 4 p.31 Activity 2 原題！取代「big」（大幅度，s 開頭形容詞）。',
+        targetWord: 'significant',
+        accepted: ['significant', 'substantial', 'considerable', 'marked'],
+        distractors: ['big', 'giant', 'super'],
+        spellingHint: 's _ g _ i _ i _ a _ t (11 letters) 或 s _ b _ t _ n _ i _ l',
+        tipZh: '寫 Summary 講增長/減少，千祈唔好用 big / small，要用 significant / substantial / considerable。',
+        exampleEn: 'She achieved a significant reduction in sugar consumption.'
+      },
+      {
+        id: 't1-reg-9', cat: 'register', catZh: '口語轉學術字',
+        promptEn: 'Lecture 4 p.29 & Practice 3: Replace informal "kids" in academic summaries.',
+        promptZh: 'Lecture 4 重點提醒！取代非正式字「kids」（複數）。',
+        targetWord: 'children',
+        accepted: ['children', 'adolescents', 'teenagers', 'youths'],
+        distractors: ['kids', 'childs', 'kiddies'],
+        spellingHint: 'c _ i _ d _ e _ (8 letters，勿加 s 寫成 *childs！)',
+        tipZh: 'Lecture 4 第 20 & 29 頁明確指「kids」屬口語，必須轉用 children（或視文章寫 teenagers / adolescents）。',
+        exampleEn: 'Many children and adolescents rely heavily on digital devices.'
+      },
+
+      // --- Pronouns, Contractions, Sexist Language, Hedging (Lecture 4 pp.24-29 + Tutorial 4 2b) ---
+      {
+        id: 't1-hd-1', cat: 'hedging', catZh: '避開人稱與絕對字',
+        promptEn: 'Lecture 4 p.26 Fix Sweeping Generalisation: "<u>Every</u> student at university <u>always</u> sleeps late." ❌ → Start with hedging:',
+        promptZh: 'Lecture 4 第 26 頁原例！「Every / always」係絕對字紅燈，點樣緩衝？（寫出「好多學生可能成日…」個修飾字）',
+        targetWord: 'many',
+        accepted: ['many', 'numerous'],
+        distractors: ['every', 'all', 'everyone'],
+        spellingHint: 'm _ n _ (Lecture 4 p.26: "Many students ... may often...")',
+        tipZh: 'CILO 2 禁忌字：always / never / all / everyone / every + N / no one / only。改用 **Many + 名詞 + may often**！',
+        exampleEn: 'Many university students may not get sufficient sleep and may often stay up late.'
+      },
+      {
+        id: 't1-hd-2', cat: 'hedging', catZh: '避開人稱與絕對字',
+        promptEn: 'Lecture 4 p.25 Replace "I believe that" (1st person): "____ cooperative learning is useful."',
+        promptZh: 'Lecture 4 第 25 頁原例！唔寫第一人稱「I believe that」，改用假主語句型開頭：',
+        targetWord: 'It is clear that',
+        accepted: ['it is clear that', 'it is evident that', 'it appears that'],
+        distractors: ['I think that', 'In my opinion', 'You can see that'],
+        spellingHint: 'I _  i _  c _ e _ r  t _ a _',
+        tipZh: 'Summary 係客觀總結文章，絕對唔可以出現 I / my / we / you！用「It is clear that...」或者直接寫「Author (Year) argues that...」。',
+        exampleEn: 'It is clear that cooperative learning is effective for teaching English.'
+      },
+      {
+        id: 't1-hd-3', cat: 'hedging', catZh: '避開人稱與絕對字',
+        promptEn: 'Tutorial 4 Task 2b #5 Fix contraction: "Our questionnaire shows teachers <u>aren\'t</u> paid fairly." ❌',
+        promptZh: 'Tutorial 4 第 2b 題！展開縮寫「aren\'t」（學術寫作嚴禁任何縮寫 apostrophe！）。',
+        targetWord: 'are not',
+        accepted: ['are not'],
+        distractors: ["aren't", "isn't", "ain't"],
+        spellingHint: 'a _ e  n _ t (兩個字分開寫)',
+        tipZh: 'don’t → do not、can’t → cannot（連寫！）、aren’t → are not、they’re → they are、it’s → it is。',
+        exampleEn: 'The questionnaire indicates that teachers are not fairly compensated.'
+      },
+      {
+        id: 't1-hd-4', cat: 'hedging', catZh: '避開人稱與絕對字',
+        promptEn: 'Lecture 4 p.28 Avoid Sexist Language: "A student should submit <u>his</u> assignment on time." ❌',
+        promptZh: 'Lecture 4 第 28 頁！如何把單數「his」改為無性別偏見的複數代名詞（配「Students should submit ____ assignments」）？',
+        targetWord: 'their',
+        accepted: ['their', 'his or her'],
+        distractors: ['his', 'him', 'its'],
+        spellingHint: 't _ e _ r (注意唔係 there ❌！)',
+        tipZh: 'Lecture 4 提供三種改法：① his or her ② 改複數 Students ... **their** assignments ③ 被動語態 Assignments should be submitted on time.',
+        exampleEn: 'Students should submit their assignments punctually.'
+      },
+
+      // --- Dummy Subject & SVA (Lecture 4 pp. 4-9) ---
+      {
+        id: 't1-ds-1', cat: 'dummy', catZh: '假主語與主謂一致',
+        promptEn: 'Lecture 4 p.6–9 Trap! Fix: "<u>He was hard to admit</u> his disappointment." ❌',
+        promptZh: 'Lecture 4 最高危陷阱！千祈唔好寫「He was hard/easy to V」，用 Dummy Subject 「It」重寫正確開頭 5 個字：',
+        targetWord: 'It was hard for him',
+        accepted: ['it was hard for him', 'it was difficult for him'],
+        distractors: ['He was hard to', 'He is hard for', 'There was hard for him'],
+        spellingHint: 'I _  w _ s  h _ r _  f _ r  h _ m (後接 to admit...)',
+        tipZh: '人唔會本身「容易/困難」，係「件事」對佢嚟講困難！公式：**It + be + adj + for + 人(賓格) + to V**。',
+        exampleEn: 'It was hard for him to admit his disappointment.'
+      },
+      {
+        id: 't1-ds-2', cat: 'dummy', catZh: '假主語與主謂一致',
+        promptEn: 'Lecture 4 p.9 Proofreading: "As far as I know, <u>there was not many people</u> who voted." ❌',
+        promptZh: 'Lecture 4 第 9 頁改錯原題！「there + be + many people」應該用咩動詞（留意過去式＋複數主語）？',
+        targetWord: 'there were not many people',
+        accepted: ['there were not many people', 'were'],
+        distractors: ['there was not many people', 'was', 'there is not many people'],
+        spellingHint: 't _ e _ e  w _ r _  n _ t  m _ n _  p _ o _ l _',
+        tipZh: 'There 作假主語時，動詞要跟後面嘅「真主語（many people，複數）」一致 → **were**！',
+        exampleEn: 'There were not many people who voted for him.'
+      },
+      {
+        id: 't1-ds-3', cat: 'dummy', catZh: '假主語與主謂一致',
+        promptEn: 'Lecture 4 p.4 Dummy Subject: "There _____ some wonderful news about the exam."',
+        promptZh: 'Lecture 4 第 4 頁原例！「news」表面有 s 但其實係不可數單數名詞，應填 is 定 are？',
+        targetWord: 'is',
+        accepted: ['is', 'was'],
+        distractors: ['are', 'were', 'have'],
+        spellingHint: '2 letters (現在式單數)',
+        tipZh: '「news（新聞／消息）」係不可數單數名詞（information / research / equipment / advice 一樣無複數！），所以用 **There is**。',
+        exampleEn: 'There is some wonderful news.'
+      },
+      {
+        id: 't1-ds-4', cat: 'dummy', catZh: '假主語與主謂一致',
+        promptEn: 'Lecture 4 p.9 Proofreading: "<u>I was interesting</u> to see his reaction." ❌ → Fix using Dummy "It":',
+        promptZh: 'Lecture 4 第 9 頁原題！「件事令人覺得有趣」要用 It 定 I？寫出「這件事當時很有趣」4 個字：',
+        targetWord: 'It was interesting',
+        accepted: ['it was interesting'],
+        distractors: ['I was interesting', 'It was interested', 'He was interesting'],
+        spellingHint: 'I _  w _ s  i _ t _ r _ s _ i _ g',
+        tipZh: '人覺得有趣係 interested；事物/情況有趣先係 interesting，而且要配合假主語 **It was interesting to see...**。',
+        exampleEn: 'It was interesting to see his reaction.'
+      },
+
+      // --- Plagiarism Judgement (Tutorial 5 Task 1 + Lecture 4) ---
+      {
+        id: 't1-plag-1', cat: 'plagiarism', catZh: '抄襲定合格秒判',
+        isJudgment: true,
+        promptEn: 'Tutorial 5 Task 1B:<br>Original: "Social media has <b>fundamentally altered</b> the way people communicate."<br>Version: "Social media has <b>completely changed</b> the way people communicate."',
+        promptZh: '呢句改寫去考 Assessment 3 & 4 合唔合格？（點選判斷，或輸入 acceptable / too similar）',
+        targetWord: 'too similar',
+        accepted: ['too similar', 'plagiarism', 'no', 'inappropriate'],
+        mcOptions: ['❌ Too similar（太似原句・判抄襲風險高）', '✅ Acceptable（改寫合格）'],
+        correctMcIdx: 0,
+        spellingHint: 't _ o  s _ m _ l _ r',
+        tipZh: 'Tutorial 5 Task 1B 原題答案：❌ Too similar！因為只換咗兩個字（fundamentally altered → completely changed），主結構同後半句「the way people communicate」完全照抄！',
+        exampleEn: '合格寫法：The manner in which individuals interact has been transformed by social networking platforms.'
+      },
+      {
+        id: 't1-plag-2', cat: 'plagiarism', catZh: '抄襲定合格秒判',
+        isJudgment: true,
+        promptEn: 'Tutorial 5 Task 1A:<br>Original: "Climate change poses significant challenges to food security worldwide."<br>Version: "Global food security is threatened by the challenges created by climate change."',
+        promptZh: '呢句將賓語變主語＋主動轉被動，合唔合格？',
+        targetWord: 'acceptable',
+        accepted: ['acceptable', 'appropriate', 'yes', 'ok'],
+        mcOptions: ['❌ Too similar（太似原句）', '✅ Acceptable（改寫合格）'],
+        correctMcIdx: 1,
+        spellingHint: 'a _ c _ p _ a _ l _ (10 letters，double c!)',
+        tipZh: 'Tutorial 5 Task 1A 原題答案：✅ Acceptable！主動句轉做被動（is threatened by），仲將 worldwide 轉成 Global、poses 轉成 is threatened by，完全符合 CILO 3！',
+        exampleEn: 'Global food security is threatened by the challenges created by climate change.'
+      },
+      {
+        id: 't1-plag-3', cat: 'plagiarism', catZh: '抄襲定合格秒判',
+        isJudgment: true,
+        promptEn: 'Tutorial 5 Task 1C:<br>Original: "Effective leadership requires the ability to adapt to changing circumstances."<br>Version: "Successful leaders must be capable of adjusting their strategies in response to new situations."',
+        promptZh: '呢句將「leadership」轉人稱「leaders」＋換詞性與動詞，合唔合格？',
+        targetWord: 'acceptable',
+        accepted: ['acceptable', 'appropriate', 'yes', 'ok'],
+        mcOptions: ['❌ Too similar（太似原句）', '✅ Acceptable（改寫合格）'],
+        correctMcIdx: 1,
+        spellingHint: 'a _ c _ p _ a _ l _',
+        tipZh: 'Tutorial 5 Task 1C 原題答案：✅ Acceptable！用 Word form conversion（leadership → leaders、ability to → capable of、adapt → adjusting）＋ 同義詞換晒！',
+        exampleEn: 'Successful leaders must be capable of adjusting their strategies in response to new situations.'
+      },
+      {
+        id: 't1-plag-4', cat: 'plagiarism', catZh: '抄襲定合格秒判',
+        isJudgment: true,
+        promptEn: 'Lecture 4 p.16 Bauerlein Rough Draft:<br>Original: "...lacking the <u>equipment</u> and composure (calmness)."<br>Draft: "...not possessing the <u>ability</u> and maturity to do so."',
+        promptZh: 'Lecture 4 第 16 頁指呢個 Rough Draft 有咩致命問題？',
+        targetWord: 'too similar',
+        accepted: ['too similar', 'inappropriate', 'wrong synonym', 'no'],
+        mcOptions: ['❌ 不合格：語意失真（ability ≠ equipment）且句型過於貼近', '✅ 合格：完全準確且達到 A 級'],
+        correctMcIdx: 0,
+        spellingHint: 'i _ a _ p _ o _ r _ a _ e / s _ i _ l _ s',
+        tipZh: 'Lecture 4 第 16–18 頁警告：隨意換同義詞會扭曲原意！「equipment」指既係 **skills** 唔係 ability；後來佢哋仲改咗用 time 而非 moment！',
+        exampleEn: 'Revised: ...who have not yet developed the skills and maturity needed for independence.'
+      }
+    ];
+
+    // Tab 2: Paraphrasing + Structure Transformation + Synonym Combo Drills
+    const TAB2_DRILLS = [
+      {
+        id: 't2-parknshop',
+        tag: 'Lecture 4 p.13–14 · 從句倒轉 Clause Flip',
+        originalEn: 'ParknShop is closed because of the bad weather conditions.',
+        meaningZh: '百佳因為天氣惡劣而暫停營業。（重點：將原因從句搬去句首＋換走 bad weather / is closed）',
+        techniqueZh: '句首倒轉（Owing to / Due to 放頭）＋ 正式詞彙（adverse / severe weather、temporarily closed / remains closed）。',
+        mustSynonyms: ['owing to', 'adverse weather', 'temporarily', 'closed'],
+        chips: ['Owing to', 'adverse weather conditions,', 'the supermarket', 'is temporarily not open', 'today.'],
+        modelEn: 'Owing to adverse weather conditions, the supermarket is temporarily not open today.',
+        acceptedPatterns: ['owing to', 'due to', 'as a result of']
+      },
+      {
+        id: 't2-climate',
+        tag: 'Tutorial 5 Task 1A · 主動轉被動 Passive Voice',
+        originalEn: 'Climate change poses significant challenges to food security worldwide.',
+        meaningZh: '氣候變化對全球糧食安全構成重大威脅。（重點：受詞 Global food security 做主語＋被動式）',
+        techniqueZh: '賓語變主語（worldwide food security → Global food security）＋ 被動語態（is threatened by）。',
+        mustSynonyms: ['Global food security', 'is threatened by', 'challenges', 'created by climate change'],
+        chips: ['Global food security', 'is threatened by', 'the challenges', 'created by', 'climate change.'],
+        modelEn: 'Global food security is threatened by the challenges created by climate change.',
+        acceptedPatterns: ['is threatened', 'are threatened', 'is challenged']
+      },
+      {
+        id: 't2-tech',
+        tag: 'Tutorial 5 Task 2 · 讓步從句＋換字換詞性',
+        originalEn: 'Although technological innovations have significantly improved communication across geographical boundaries, many scholars argue that excessive reliance on digital platforms may undermine the development of meaningful interpersonal relationships.',
+        meaningZh: '雖然科技大幅改善跨地域溝通，但好多學者認為過度依賴數碼平台會削弱真誠人際關係嘅建立。',
+        techniqueZh: 'Although → While；technological innovations → advances in technology；significantly improved → greatly enhanced；scholars → researchers；undermine → weaken。',
+        mustSynonyms: ['While advances in technology', 'greatly enhanced', 'numerous researchers contend', 'overdependence', 'weaken'],
+        chips: [
+          'While advances in technology',
+          'have greatly enhanced long-distance communication,',
+          'numerous researchers contend that',
+          'overdependence on online platforms',
+          'can weaken the formation of genuine human connections.'
+        ],
+        modelEn: 'While advances in technology have greatly enhanced long-distance communication, numerous researchers contend that overdependence on online platforms can weaken the formation of genuine human connections.',
+        acceptedPatterns: ['while', 'whereas', 'even though']
+      },
+      {
+        id: 't2-energy',
+        tag: 'Tutorial 5 Task 3 · 被動句＋因果重心調轉',
+        originalEn: 'The implementation of renewable energy policies has not only reduced carbon emissions but has also stimulated economic growth by creating new employment opportunities in emerging industries.',
+        meaningZh: '推行可再生能源政策唔單止減碳，仲透過喺新興產業創造就業嚟刺激經濟增長。',
+        techniqueZh: '將後半句果（New jobs have been generated）倒轉做主句＋被動語態，用 which 關係從句帶返減碳同經濟擴張！',
+        mustSynonyms: ['New jobs have been generated', 'developing industries', 'renewable energy initiatives', 'economic expansion', 'lower levels of carbon emissions'],
+        chips: [
+          'New jobs have been generated',
+          'in developing industries',
+          'as a result of renewable energy initiatives,',
+          'which simultaneously contribute to economic expansion',
+          'and lower levels of carbon emissions.'
+        ],
+        modelEn: 'New jobs have been generated in developing industries as a result of renewable energy initiatives, which simultaneously contribute to economic expansion and lower levels of carbon emissions.',
+        acceptedPatterns: ['have been generated', 'have been created']
+      },
+      {
+        id: 't2-sustain',
+        tag: 'Tutorial 5 Task 4 · 全方位轉詞性＋換架構',
+        originalEn: 'Despite the widespread belief that economic development inevitably leads to environmental degradation, recent evidence suggests that sustainable growth can be achieved through the strategic integration of technological innovation, effective governance, and responsible resource management.',
+        meaningZh: '儘管普遍認為經濟發展必然破壞環境，最新證據顯示透過結合科技、良好管治同審慎資源管理，係可以實現可持續增長。',
+        techniqueZh: 'Despite + 名詞片語 → Although + 完整子句；economic development → economic progress；environmental degradation → environmental damage；integration → effectively combined（名詞轉被動動詞！）。',
+        mustSynonyms: ['Although many people assume', 'unavoidable consequence', 'current findings indicate', 'sound policymaking', 'effectively combined'],
+        chips: [
+          'Although many people assume that environmental damage',
+          'is an unavoidable consequence of economic progress,',
+          'current findings indicate that long-term development can remain sustainable',
+          'when technological advances, sound policymaking, and prudent resource allocation',
+          'are effectively combined.'
+        ],
+        modelEn: 'Although many people assume that environmental damage is an unavoidable consequence of economic progress, current findings indicate that long-term development can remain environmentally sustainable when technological advances, sound policymaking, and prudent resource allocation are effectively combined.',
+        acceptedPatterns: ['although', 'even though', 'while']
+      },
+      {
+        id: 't2-tut4-pronoun',
+        tag: 'Tutorial 4 Task 2b #1 · 去人稱「You」轉被動句',
+        originalEn: 'You can apply the same theory of learning to small children.',
+        meaningZh: '你可以將同一套學習理論應用喺幼兒身上。（絕對唔好用 You！）',
+        techniqueZh: '刪走「You」，將賓語 the same theory 轉為主語 + can be applied；「small children」升級為「young children」。',
+        mustSynonyms: ['The same learning theory', 'can be applied', 'to young children'],
+        chips: ['The same theory of learning', 'can be applied', 'to young children.'],
+        modelEn: 'The same theory of learning can be applied to young children.',
+        acceptedPatterns: ['can be applied', 'may be applied']
+      },
+      {
+        id: 't2-wong',
+        tag: 'Tutorial 4 Task 2c(i) · 文內引用＋新聞改寫',
+        originalEn: 'Kowloon citizens are complaining loudly about the problems and inefficiency of the transportation system because there have been delays at the Cross Harbour Tunnel Crossing during the past two Fridays’ evening rush hour which lasted until after 9:00pm. (Kiwi Wong, 15 Aug 2005)',
+        meaningZh: '九龍居民強烈不滿交通低效，因紅隧連續兩個週五晚高峰塞車過九點。（須加入文內引用 Wong (2005) ＋過去式研究/事件報告 verb！）',
+        techniqueZh: '加 APA In-text Citation：Wong (2005) reports / notes that...；complaining loudly → expressed strong dissatisfaction；inefficiency → inadequacies。',
+        mustSynonyms: ['Wong (2005)', 'expressed dissatisfaction', 'transport inefficiencies', 'repeated rush-hour delays'],
+        chips: [
+          'According to Wong (2005),',
+          'Kowloon commuters expressed strong dissatisfaction',
+          'regarding public transport inefficiencies',
+          'following repeated evening delays at the Cross Harbour Tunnel.'
+        ],
+        modelEn: 'According to Wong (2005), Kowloon commuters expressed strong dissatisfaction regarding public transport inefficiencies following repeated evening delays at the Cross Harbour Tunnel.',
+        acceptedPatterns: ['wong (2005)', 'wong, 2005']
+      },
+      {
+        id: 't2-coon',
+        tag: 'Tutorial 4 Task 2c(ii) · 心理學資料改寫＋Hedging',
+        originalEn: 'Most people in restricted environments find that they prefer non-interactive pastimes such as reading, writing, listening to music, and watching films or television. As much as anything, this preference may show again the need for privacy. (Dennis Coon, 2005, p. 674)',
+        meaningZh: '身處受限環境嘅人多數偏愛非互動式消遣，反映佢哋需要私人空間。（記得加 Coon (2005) 同 Hedging！）',
+        techniqueZh: 'APA 引用只寫姓氏：Coon (2005)（唔寫 Dennis Coon！）；restricted environments → confined settings；pastimes → leisure activities。',
+        mustSynonyms: ['Coon (2005)', 'confined settings', 'passive leisure activities', 'need for personal privacy'],
+        chips: [
+          'Coon (2005) observes that',
+          'individuals living in confined settings',
+          'tend to favour passive leisure activities,',
+          'which may reflect an underlying need for personal privacy.'
+        ],
+        modelEn: 'Coon (2005) observes that individuals living in confined settings tend to favour passive leisure activities, which may reflect an underlying need for personal privacy.',
+        acceptedPatterns: ['coon (2005)', 'coon, 2005']
+      }
+    ];
+
+    // Tab 3: Citations, Verb Tense Traps & Cohesive Devices
+    const TAB3_QUESTIONS = [
+      // --- Citation & Tense Traps (Tutorial 4 + Handbook p.7) ---
+      {
+        id: 't3-cit-1', subType: 'tense', subTypeZh: 'Reporting Verb 時態',
+        promptEn: 'Himley (1995) _____ that children’s writing is a simultaneously cultural and expressive activity. (Citing an opinion/theory in APA)',
+        promptZh: 'Tutorial 4 原例！APA 引用他人「觀點、理論、結論（opinions, theories, conclusions）」要用咩時態？（請留意單數主語串字！）',
+        targetWord: 'argues',
+        accepted: ['argues', 'states', 'suggests', 'contends', 'notes'],
+        options: ['argues (Present tense — 觀點／理論／結論)', 'argued (Past tense — 研究數據)', 'had argued (Past perfect)', 'will argue (Future)'],
+        correctOpt: 0,
+        spellingHint: 'a _ g _ e _ (6 letters，記得加 -s！)',
+        tipZh: 'Tutorial 4 明文規定：APA 引用**觀點、理論、結論**要用 **Present tense**（argues / notes / suggests），千祈唔好見到 (1995) 就反射性寫過去式！'
+      },
+      {
+        id: 't3-cit-2', subType: 'tense', subTypeZh: 'Reporting Verb 時態',
+        promptEn: 'Smith (1998) _____ the acquisition process of two native English speakers in Japan. (Reporting specific research procedures/results)',
+        promptZh: 'Tutorial 4 原例！報告研究「實驗程序、數據、具體結果（procedures / findings / statistics）」要用咩時態？',
+        targetWord: 'examined',
+        accepted: ['examined', 'investigated', 'found', 'studied'],
+        options: ['examines (Present tense)', 'examined (Past tense — 研究程序／統計結果)', 'is examining (Continuous)', 'has examine (Grammatical error)'],
+        correctOpt: 1,
+        spellingHint: 'e _ a _ i _ e _ (8 letters，過去式 -ed！)',
+        tipZh: 'Tutorial 4 原題：Smith (1998) **examined**...！凡係講某次研究過程、實驗結果或統計數字（statistical evidence），必須用 **Past tense**！'
+      },
+      {
+        id: 't3-cit-3', subType: 'tense', subTypeZh: 'Reporting Verb 時態',
+        promptEn: 'Ellis (2011) _____ that adults would remember more items than children. (Specific hypothesis/finding)',
+        promptZh: 'Tutorial 4 原例！當時提出假設並配合後面 would remember，填「提出假設」過去式：',
+        targetWord: 'hypothesized',
+        accepted: ['hypothesized', 'hypothesised', 'proposed', 'found'],
+        options: ['hypothesizes', 'hypothesized', 'is hypothesizing', 'have hypothesized'],
+        correctOpt: 1,
+        spellingHint: 'h _ p _ t _ e _ i _ e _ (注意 y 同 th！)',
+        tipZh: 'Tutorial 4 原例：Ellis (2011) **hypothesized**...！講以前某份研究提出過點樣嘅假設／發現，用 Past tense。'
+      },
+      {
+        id: 't3-cit-4', subType: 'tense', subTypeZh: 'Reporting Verb 時態',
+        promptEn: 'Researchers such as Myers (1985) and Prior (1999) _____ how gaining entry into a community occurs. (Research still ongoing / having effect now)',
+        promptZh: 'Tutorial 4 原例！「由過去一直延續至今／目前仍有效嘅研究趨勢（still take effects for now）」要用咩時態？（兩位學者用複數！）',
+        targetWord: 'have demonstrated',
+        accepted: ['have demonstrated', 'have shown', 'have indicated'],
+        options: ['demonstrated (Past simple only)', 'have demonstrated (Present perfect — 延續至今)', 'has demonstrated (錯！兩位學者係複數)', 'demonstrates (錯！複數)'],
+        correctOpt: 1,
+        spellingHint: 'h _ v _  d _ m _ n _ t _ a _ e _ (兩個字)',
+        tipZh: 'Tutorial 4 原例：Myers (1985) and Prior (1999) **have demonstrated**...！複數研究人員配 **have + p.p.**！'
+      },
+      {
+        id: 't3-cit-5', subType: 'format', subTypeZh: 'In-text Citation 格式',
+        promptEn: 'Joseph Ku wrote "Playing at Work" (2007). Which APA in-text citation format is CORRECT?',
+        promptZh: 'Tutorial 4：點樣喺 Summary 正確寫文內引用？邊個先啱 APA？',
+        targetWord: 'Ku (2007)',
+        accepted: ['ku (2007)', 'ku (2007) argues', 'according to ku (2007)'],
+        options: [
+          'Ku (2007) notes that enjoying one’s work creates fun beyond mere labour.',
+          'Joseph Ku (2007) in 48 Hours notes that...',
+          'Ku, J. (2007). Playing at work. 48 Hours.',
+          '(Playing at Work, Joseph) notes that...'
+        ],
+        correctOpt: 0,
+        spellingHint: '只寫姓氏 Surname + (Year)：K _  (2007)',
+        tipZh: '緊記！In-text citation **只寫姓氏 (Year)**，唔寫名 (`Joseph`)、唔寫篇名、亦**無須寫 Reference List**（C 選項係 Reference List 格式，聽日考卷唔使寫！）。'
+      },
+      {
+        id: 't3-cit-6', subType: 'format', subTypeZh: '考場規則確認',
+        promptEn: 'Tomorrow’s Assessment 3 & 4 Summary Writing (20%) requires:',
+        promptZh: '對照 Course Handbook 第 7 頁 Rubric，聽日份約 150 字 Summary 到底評邊幾項？',
+        targetWord: 'in-text citation',
+        accepted: ['in-text citation', 'in-text citations', 'in text citation'],
+        options: [
+          '✅ 120–180 words (150 ± 20%) + In-text citation(s) + Cohesive devices（無須 Reference List）',
+          '❌ 450 words + APA Reference List at the bottom',
+          '❌ Direct quotes for >50% of the summary',
+          '❌ Exact wording copied directly from each paragraph'
+        ],
+        correctOpt: 0,
+        spellingHint: 'i _ - t _ x _  c _ t _ t _ o _',
+        tipZh: 'Handbook p.7 明確寫住 CILO 2 & 3：Correct in-text citation(s)、within +/-20% of word limit (120–180字)、full range of cohesive devices、no copying！'
+      },
+
+      // --- Cohesive Devices / Linking Words (CILO 2 8%!) ---
+      {
+        id: 't3-link-1', subType: 'linking', subTypeZh: '轉折連接詞 (Contrast)',
+        promptEn: 'AI offers considerable opportunities. _____, it also raises significant concerns about academic honesty. (Followed by a comma)',
+        promptZh: 'Tutorial 5 Task 5 Sample 原句！句首轉折（後面有逗號 `,`）填 1 個最萬用學術字（H 開頭）：',
+        targetWord: 'However',
+        accepted: ['however', 'nevertheless', 'nonetheless'],
+        options: ['However', 'But', 'Although', 'Despite'],
+        correctOpt: 0,
+        spellingHint: 'H _ w _ v _ r (7 letters，切勿用 But 放句首，Although 後唔加逗號！)',
+        tipZh: '句首加逗號轉折：**However, ...** / **Nevertheless, ...**。小心！Although / While / Even though 係從屬連接詞，後面直接駁子句，唔加逗號！'
+      },
+      {
+        id: 't3-link-2', subType: 'linking', subTypeZh: '遞進連接詞 (Addition)',
+        promptEn: 'AI may undermine writing skills. _____, unequal access to technology could exacerbate educational inequalities. (Plus comma)',
+        promptZh: 'Tutorial 5 Task 5 Sample 同級補充要點！填正式遞進詞（F 開頭或 M 開頭，串字注意！）：',
+        targetWord: 'Furthermore',
+        accepted: ['furthermore', 'moreover', 'in addition', 'additionally'],
+        options: ['Furthermore', 'And also', 'Besides that', 'Plus'],
+        correctOpt: 0,
+        spellingHint: 'F _ r _ h _ r _ o _ e (11 letters: further + more)',
+        tipZh: 'Tutorial 5 常用遞進詞袋：**In addition,** / **Furthermore,** / **Moreover,**（避開口語 Plus / Also at start / Besides！）。'
+      },
+      {
+        id: 't3-link-3', subType: 'linking', subTypeZh: '因果連接詞 (Cause & Effect)',
+        promptEn: 'Institutions must _____ balance technological innovation with ethical responsibility to ensure educational quality.',
+        promptZh: 'Tutorial 5 Task 5 結論句原句！句中/動詞後表達「因此」（T 開頭，或句首用 C 開頭）：',
+        targetWord: 'therefore',
+        accepted: ['therefore', 'consequently', 'thus'],
+        options: ['therefore', 'so', 'because of', 'result in'],
+        correctOpt: 0,
+        spellingHint: 't _ e _ e _ o _ e (9 letters: there + fore)',
+        tipZh: 'Tutorial 5 Sample 結尾神句：`Institutions must therefore balance...`（或者句首 `Consequently, ...`）。避開單用 `so`！'
+      },
+      {
+        id: 't3-link-4', subType: 'linking', subTypeZh: '讓步介詞 (Preposition)',
+        promptEn: '_____ these advantages, concerns about academic integrity have become increasingly prominent. (Followed by a noun phrase!)',
+        promptZh: 'Tutorial 5 Passage 第 4 段原句！後面跟名詞片語「these advantages」（唔係句子），應填 D 開頭單字：',
+        targetWord: 'Despite',
+        accepted: ['despite', 'in spite of'],
+        options: ['Despite', 'Although', 'However', 'Despite of'],
+        correctOpt: 0,
+        spellingHint: 'D _ s _ i _ e (7 letters，切勿寫成 *Despite of ❌！)',
+        tipZh: '超高危陷阱：**Despite** + 名詞片語（絕對唔可以加 `of` ❌！）；**Although / While** + 完整句子 (S + V)！'
+      },
+      {
+        id: 't3-link-5', subType: 'linking', subTypeZh: '結果介詞詞組 (Result)',
+        promptEn: '_____, learners may receive more targeted support than in large classes. (At start of sentence + comma)',
+        promptZh: 'Tutorial 5 Passage 第 2 段原句！3 個字表達「結果／因此」（A 開頭）：',
+        targetWord: 'As a result',
+        accepted: ['as a result', 'consequently', 'therefore'],
+        options: ['As a result', 'So', 'Because', 'Due to'],
+        correctOpt: 0,
+        spellingHint: 'A _  a  r _ s _ l _',
+        tipZh: 'Summary 串聯因果必背：`As a result,` / `Consequently,` / `Therefore,`（三選一夠用晒！）。'
+      }
+    ];
+
+    const SUMMARY_PASSAGE_AI = {
+      title: 'The Impact of Artificial Intelligence on Higher Education (582 words)',
+      suggestedAuthorCite: 'According to the passage / The author argues that...',
+      paragraphs: [
+        {
+          label: 'Para 1 (Intro & Thesis)',
+          mainIdeaZh: '主旨：AI 急速滲透高等教育（教學／學習／行政／研究），支持者讚提升效率，批評者憂慮學術誠信、公平性與人際互動。',
+          text: 'Artificial intelligence (AI) has become one of the most significant technological developments of the twenty-first century. Its rapid advancement has transformed many sectors, including healthcare, finance, transportation, and education. In higher education, universities around the world are increasingly incorporating AI-powered tools into teaching, learning, administration, and research. While advocates argue that these technologies can improve educational outcomes and institutional efficiency, critics caution that excessive dependence on AI may create new challenges related to academic integrity, equity, and human interaction.'
+        },
+        {
+          label: 'Para 2 (Benefit 1: Personalisation)',
+          mainIdeaZh: '好處 1（個體化學習）：分析學生數據提供個人化進度與針對性支援，補大班教學不足。（例句 tutoring systems 可省略！）',
+          text: 'One of the primary benefits of AI in higher education is its ability to personalise learning experiences. Traditional classroom instruction often requires teachers to deliver the same content to students with diverse abilities and learning styles. AI-driven learning platforms can analyse individual performance data and provide customised learning pathways, enabling students to progress at their own pace. For example, intelligent tutoring systems can identify weaknesses in a student\'s understanding and recommend additional exercises or explanations. As a result, learners may receive more targeted support than would be possible in large classes where instructors have limited time to address individual needs.'
+        },
+        {
+          label: 'Para 3 (Benefit 2: Administration)',
+          mainIdeaZh: '好處 2（行政效率）：自動化處理行政（入學/排期）＋數據分析助決策，降低營運成本。（例子 chatbots 可省略！）',
+          text: 'AI can also enhance administrative efficiency within universities. Many institutions use automated systems to manage admissions, enrolment, scheduling, and student support services. Chatbots can respond to routine inquiries from students at any time of the day, reducing the workload of administrative staff. In addition, AI can assist university leaders in analysing large amounts of institutional data to identify trends and make informed decisions regarding resource allocation, student retention, and programme development. Consequently, universities may be able to operate more effectively while reducing administrative costs.'
+        },
+        {
+          label: 'Para 4 (Risk 1: Academic Integrity)',
+          mainIdeaZh: '隱憂 1（學術誠信）：生成式 AI 令學生輕易產出作業，削弱批判思考及寫作能力，檢測工具亦唔準。',
+          text: 'Despite these advantages, concerns about academic integrity have become increasingly prominent. The emergence of sophisticated generative AI tools has enabled students to produce essays, reports, and other assignments with minimal effort. Some educators worry that this could undermine the development of critical thinking, research, and writing skills. Furthermore, detecting AI-generated content remains a complex task because existing detection technologies often produce inaccurate results. Critics argue that universities must establish clear guidelines governing the ethical use of AI while redesigning assessments to ensure that students genuinely demonstrate their learning.'
+        },
+        {
+          label: 'Para 5 (Risk 2: Inequality & Bias)',
+          mainIdeaZh: '隱憂 2（教育不平等）：數碼鴻溝（設備/網絡差距）＋ 訓練數據含文化/社會偏見，令弱勢學生更不利。',
+          text: 'Another important concern relates to educational inequality. Although AI technologies have the potential to expand access to educational resources, not all students have equal access to the devices, internet connectivity, or digital literacy skills necessary to benefit from these tools. Students from disadvantaged backgrounds may therefore experience additional barriers to learning. Moreover, many AI systems are trained on datasets that may contain cultural or social biases. If such biases are embedded in educational technologies, certain groups of students could be unfairly disadvantaged. Universities must therefore consider issues of accessibility, fairness, and inclusivity when implementing AI-based solutions.'
+        },
+        {
+          label: 'Para 6 & 7 (Risk 3: Human Interaction + Conclusion)',
+          mainIdeaZh: '隱憂 3（缺乏人際交流）＋結論：學習需師生/朋輩協作與情感支援（AI 無法取代）；大學須平衡創新與道德責任。',
+          text: 'Finally, some scholars argue that higher education should not overlook the value of human interaction. Learning is not solely a process of acquiring information; it also involves social engagement, collaboration, mentorship, and emotional support. While AI can provide personalised recommendations and immediate feedback, it cannot fully replicate the relationships that students develop with teachers and peers. Overreliance on technology may therefore diminish opportunities for meaningful human connection, which remains a fundamental aspect of the university experience.\n\nIn conclusion, AI offers considerable opportunities to improve learning and institutional effectiveness in higher education. However, it also raises significant concerns regarding academic honesty, educational equity, and the preservation of human relationships. Universities must carefully balance technological innovation with ethical responsibility to ensure that AI serves as a tool for enhancing, rather than replacing, the core purposes of education.'
+        }
+      ],
+      sampleSummary: 'According to the article, artificial intelligence is increasingly being adopted in higher education to support teaching, learning, administration, and decision-making. Its main advantages include personalised learning experiences, improved student support, and greater institutional efficiency through data analysis and automation. However, the growing use of AI has generated concerns about academic integrity, as students may rely on AI tools in ways that weaken the development of essential academic skills. In addition, unequal access to technology and the possibility of bias within AI systems could exacerbate educational inequalities. Critics also argue that technology cannot replace the social and interpersonal dimensions of learning, such as collaboration, mentorship, and emotional support. Although AI presents significant opportunities for universities, its implementation requires careful consideration of ethical, inclusive, and educational issues. Institutions must therefore balance innovation with responsibility to ensure that technology enhances rather than diminishes the quality of education.',
+      expectedThemes: [
+        { label: '主題＋應用領域（教學/行政）', kws: ['artificial intelligence', 'higher education', 'teaching', 'administration', 'efficiency'] },
+        { label: '好處：個人化學習＋支援', kws: ['personalise', 'personalize', 'customised', 'customized', 'support', 'efficiency', 'automation'] },
+        { label: '風險 1：學術誠信／削弱能力', kws: ['integrity', 'honesty', 'skills', 'critical thinking', 'plagiarism', 'assignments'] },
+        { label: '風險 2：教育不公／偏見', kws: ['inequality', 'inequalities', 'unequal', 'bias', 'disadvantaged', 'access'] },
+        { label: '風險 3：人際互動不可取代', kws: ['human', 'interpersonal', 'interaction', 'relationships', 'mentorship', 'collaboration'] },
+        { label: '結論：平衡創新與道德責任', kws: ['balance', 'ethical', 'responsibility', 'responsible', 'quality'] }
+      ]
+    };
+
+    // ==================== 2. PERSISTENCE & UTILS ====================
+    function defaultState() {
+      return {
+        theme: 'light',
+        activeTab: 'tab1',
+        mistakeOnly: false,
+        records: {}, // id -> { attempts, right, wrong, inMistake, lastInput }
+        tab1: { cat: 'ALL', idx: 0, inputMode: 'mc', drafts: {}, evals: {} },
+        tab2: { idx: 0, mode: 'chips', chipSel: {}, drafts: {}, evals: {}, aiResults: {} },
+        tab3: { subFilter: 'ALL', idx: 0, inputMode: 'mc', drafts: {}, evals: {}, summaryDraft: '', summaryLocalEval: null, summaryAiEval: '', showMainIdeas: false, showPassage: false, showModelSummary: false },
+        copyBoard: {}
+      };
+    }
+
+    function deepMerge(def, inc) {
+      if (inc === undefined) return JSON.parse(JSON.stringify(def));
+      if (inc === null) return def === null ? null : JSON.parse(JSON.stringify(def));
+      if (def === null || def === undefined) return JSON.parse(JSON.stringify(inc));
+      if (Array.isArray(def)) return Array.isArray(inc) ? JSON.parse(JSON.stringify(inc)) : JSON.parse(JSON.stringify(def));
+      if (typeof def === 'object' && !Array.isArray(def)) {
+        if (typeof inc !== 'object' || Array.isArray(inc)) return JSON.parse(JSON.stringify(def));
+        const out = {};
+        const defKeys = Object.keys(def);
+        for (const k of defKeys) out[k] = deepMerge(def[k], inc[k]);
+        for (const [k, v] of Object.entries(inc)) {
+          if (!(k in def) && v !== undefined) out[k] = JSON.parse(JSON.stringify(v));
+        }
+        return out;
+      }
+      return typeof def === typeof inc ? inc : def;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return deepMerge(defaultState(), JSON.parse(raw));
+      } catch {
+        return defaultState();
+      }
+    }
+
+    let appState = loadState();
+    let saveTimer = null;
+
+    function persistNow(flash = true) {
+      if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        if (flash) {
+          const el = document.getElementById('autoSaveLabel');
+          if (el) {
+            const d = new Date();
+            const hh = String(d.getHours()).padStart(2, '0');
+            const mm = String(d.getMinutes()).padStart(2, '0');
+            el.textContent = '✓ 已自動儲存 ' + hh + ':' + mm;
+          }
+        }
+      } catch {}
+    }
+
+    function persistDebounced() {
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => persistNow(true), 200);
+    }
+
+    window.addEventListener('beforeunload', () => persistNow(false));
+
+    function recordPractice(itemId, isRight, rawInput) {
+      const prev = appState.records[itemId] || { attempts: 0, right: 0, wrong: 0, inMistake: false };
+      appState.records[itemId] = {
+        attempts: prev.attempts + 1,
+        right: prev.right + (isRight ? 1 : 0),
+        wrong: prev.wrong + (isRight ? 0 : 1),
+        inMistake: isRight ? false : true,
+        lastInput: rawInput || prev.lastInput || ''
+      };
+      persistNow(true);
+      updateHeaderStats();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function norm(s) {
+      return String(s || '').toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/[^a-z0-9'\s()-]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function normAlpha(s) {
+      return String(s || '').toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9'\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    // Strict character-level diff (highlights misspelled letters right away!)
+    function diffCharsHtml(userRaw, targetRaw) {
+      const u = Array.from(userRaw.trim());
+      const t = Array.from(targetRaw.trim());
+      const m = u.length, n = t.length;
+      const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+      for (let i = m - 1; i >= 0; i--) {
+        for (let j = n - 1; j >= 0; j--) {
+          dp[i][j] = u[i].toLowerCase() === t[j].toLowerCase() ? 1 + dp[i + 1][j + 1] : Math.max(dp[i + 1][j], dp[i][j + 1]);
+        }
+      }
+      const mu = new Set(), mt = new Set();
+      let i = 0, j = 0;
+      while (i < m && j < n) {
+        if (u[i].toLowerCase() === t[j].toLowerCase()) { mu.add(i); mt.add(j); i++; j++; }
+        else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
+        else j++;
+      }
+      const userHtml = u.map((c, idx) => `<span class="${mu.has(idx) ? 'tok-ok' : 'tok-bad'}">${escapeHtml(c)}</span>`).join('');
+      const targetHtml = t.map((c, idx) => `<span class="${mt.has(idx) ? 'tok-ok' : 'tok-miss'}">${escapeHtml(c)}</span>`).join('');
+      const acc = n === 0 ? 0 : Math.round((mt.size / Math.max(m, n)) * 100);
+      return { exact: u.join('').toLowerCase() === t.join('').toLowerCase(), acc, userHtml, targetHtml };
+    }
+
+    // Word-level diff
+    function diffWordsHtml(userRaw, targetRaw) {
+      const u = userRaw.trim().split(/\s+/).filter(Boolean);
+      const t = targetRaw.trim().split(/\s+/).filter(Boolean);
+      const clean = (w) => w.toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, '');
+      const m = u.length, n = t.length;
+      const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+      for (let i = m - 1; i >= 0; i--) {
+        for (let j = n - 1; j >= 0; j--) {
+          dp[i][j] = clean(u[i]) === clean(t[j]) ? 1 + dp[i + 1][j + 1] : Math.max(dp[i + 1][j], dp[i][j + 1]);
+        }
+      }
+      const mu = new Set(), mt = new Set();
+      let i = 0, j = 0;
+      while (i < m && j < n) {
+        if (clean(u[i]) === clean(t[j]) && clean(u[i])) { mu.add(i); mt.add(j); i++; j++; }
+        else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
+        else j++;
+      }
+      const userHtml = u.map((w, idx) => `<span class="${mu.has(idx) ? 'tok-ok' : 'tok-bad'}">${escapeHtml(w)}</span>`).join(' ');
+      const targetHtml = t.map((w, idx) => `<span class="${mt.has(idx) ? 'tok-ok' : 'tok-miss'}">${escapeHtml(w)}</span>`).join(' ');
+      const acc = n === 0 ? 0 : Math.round((mt.size / Math.max(n, 1)) * 100);
+      return { acc, userHtml, targetHtml };
+    }
+
+    // ==================== 3. LOCAL SMART GRADER ENGINE (SCHEME A) ====================
+    const RED_FLAG_RULES = [
+      { re: /\b(don't|can't|won't|isn't|aren't|wasn't|weren't|haven't|hasn't|hadn't|doesn't|didn't|they're|it's|we're|you're|i'm|he'll|she'll|they'll)\b/gi, cat: '縮寫禁忌', fix: '展開做完整字詞（do not / cannot / are not / it is）' },
+      { re: /\b(i|my|me|we|our|us|you|your|yours)\b/gi, cat: '第一/二人稱禁忌', fix: '轉做第三人稱 / 被動語態 / 假主語 It is clear that...' },
+      { re: /\b(everyone|everybody|always|never|no one|nobody|all students|all people)\b/gi, cat: '絕對詞 (Sweeping Generalisation)', fix: '用 Hedging：many / often / may / might / tend to' },
+      { re: /\b(kids|a lot of|lots of|a bit|pretty good|really|very good|big|got|things|stuff|guys|sort of|kind of)\b/gi, cat: '口語/懶字', fix: '換學術字：children / numerous / somewhat / encouraging / considerable / obtained / consequences' },
+      { re: /\b(look into|looked into|find out|found out|go up|went up|back up|backed up|springing up|deal with|dealt with|carry out|carried out)\b/gi, cat: 'Phrasal Verb 忌用', fix: '換單字正式動詞：investigate / discover / increase / support / arise from / address / conduct' },
+      { re: /\b(he|she|i|we|they)\s+(?:is|am|are|was|were)\s+(?:easy|hard|difficult)\s+to\b/gi, cat: 'Dummy Subject 錯誤', fix: '人唔會 easy/hard！必須寫「It is/was [adj] for [sb] to [V]」' },
+      { re: /\bdespite of\b/gi, cat: '連接詞錯誤', fix: 'Despite 後面絕不可加 of ❌！請寫 Despite + 名詞片語' },
+      { re: /\bthere\s+(?:was|is)\s+(?:many|numerous|several|people|students)\b/gi, cat: '主謂一致 (SVA)', fix: 'There 後係複數真主語，要用 there are / there were' },
+      { re: /\b(hot topic nowadays|broaden our horizons|as we all know|hong kong is an international city)\b/gi, cat: 'Cliché 陳腔濫調', fix: '刪除陳腔濫調，直接寫核心論點' }
+    ];
+
+    function scanAcademicFlags(text) {
+      const hits = [];
+      for (const rule of RED_FLAG_RULES) {
+        const matches = text.match(rule.re);
+        if (matches && matches.length > 0) {
+          hits.push({ words: Array.from(new Set(matches)), cat: rule.cat, fix: rule.fix });
+        }
+      }
+      return hits;
+    }
+
+    const STOP_WORDS = new Set(['the','a','an','of','to','in','on','at','by','for','with','is','are','was','were','be','been','being','and','or','that','which','who','as','it','this','these','those','from','has','have','had','can','may','not','will','would']);
+
+    function computeOverlapStats(userText, originalText) {
+      const uWords = normAlpha(userText).split(' ').filter(Boolean);
+      const oWords = normAlpha(originalText).split(' ').filter(Boolean);
+      const uContent = uWords.filter((w) => w.length >= 3 && !STOP_WORDS.has(w));
+      const oContentSet = new Set(oWords.filter((w) => w.length >= 3 && !STOP_WORDS.has(w)));
+
+      let sharedContent = 0;
+      const repeatedWords = [];
+      for (const w of uContent) {
+        if (oContentSet.has(w)) {
+          sharedContent++;
+          if (!repeatedWords.includes(w)) repeatedWords.push(w);
+        }
+      }
+      const contentOverlapPct = uContent.length === 0 ? 0 : Math.round((sharedContent / uContent.length) * 100);
+
+      // Check 4-word contiguous verbatim chunks (plagiarism detector!)
+      const oNormJoined = ' ' + oWords.join(' ') + ' ';
+      const copiedChunks = [];
+      for (let i = 0; i <= uWords.length - 4; i++) {
+        const chunk = uWords.slice(i, i + 4).join(' ');
+        if (oNormJoined.includes(' ' + chunk + ' ')) {
+          copiedChunks.push(chunk);
+        }
+      }
+
+      return { contentOverlapPct, repeatedWords, copiedChunks };
+    }
+
+    function detectSentenceGrammar(text) {
+      const hasPassive = /\b(is|are|was|were|be|been|being|can be|may be|have been|has been)\s+[a-z]+(?:ed|en|wn|pt|lt|nt|ne)\b/i.test(text);
+      const hasClauseLead = /^(although|while|whereas|despite|owing to|due to|since|because|even though|in addition|however|consequently|according to)\b/i.test(text.trim());
+      const hasCitation = /\(\d{4}\)/.test(text);
+      return { hasPassive, hasClauseLead, hasCitation };
+    }
+
+    function countWords(text) {
+      const m = text.trim().match(/[A-Za-z0-9'-]+/g);
+      return m ? m.length : 0;
+    }
+
+    // ==================== 4. GEMINI BYOK AI GRADER (SCHEME B/C) ====================
+    async function callGeminiRubricGrader({ taskTitle, originalText, userText, expectedGuide, isSummary }) {
+      const apiKey = (localStorage.getItem(AI_KEY_STORAGE) || '').trim();
+      if (!apiKey) {
+        return { ok: false, error: '未設定 Gemini API Key！請按右上角「🤖 AI 批改設定」貼入你自己的 Key（或直接睇上方本地智能評分，免 Key 已可完全使用）。' };
+      }
+      const model = (localStorage.getItem(AI_MODEL_STORAGE) || 'gemini-2.5-flash').trim();
+      const wordTotal = countWords(userText);
+
+      const prompt = [
+        'You are a strict yet encouraging UOWCHK CGE1000 (English for Academic Studies A) tutor grading Assessment 3 & 4 (Summary Writing / Paraphrasing, closed-book, no dictionary).',
+        'Reply in clear Traditional Cantonese/Chinese + English examples using compact sections.',
+        `Task: ${taskTitle}`,
+        originalText ? `Original Source Text:\n${originalText}` : '',
+        expectedGuide ? `Course Reference Direction:\n${expectedGuide}` : '',
+        `Student Submission (${wordTotal} words):\n${userText}`,
+        '',
+        'Evaluate strictly against CGE1000 Assessment 3 & 4 criteria:',
+        '1. **拼寫與文法檢查 (Spelling & Grammar)**：列出任何串字錯誤、主謂一致 (SVA)、Dummy Subject 錯用 (`It is adj for sb to V`) 及 Reporting Verb 時態錯誤 (Present=觀點理論 / Past=研究數據 / Present Perfect=延續至今)。',
+        '2. **學術語氣雷達 (CILO 2 - 8%)**：嚴查縮寫 (don\'t)、第一/二人稱 (I/we/you)、絕對字 (everyone/always/all)、口語 (kids/a lot of/things/got)、Phrasal verbs (look into/go up)，並評連接詞運用。',
+        isSummary
+          ? '3. **150字 Summary 評分 (CILO 1/2/3)**：評估字數（A range 須在 120–180 字 ±20%）、主旨齊全度、防抄襲改寫深度，最後估計級別（A / B / C range）及提供 1 句最關鍵修改示範。'
+          : '3. **改寫深度與防抄襲 (CILO 3)**：評估係咪只係換一兩個字 (Too similar ❌) 定有真正轉被動/轉從句/轉詞性，並俾 1 條 A 級改寫建議。'
+      ].filter(Boolean).join('\n\n');
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { temperature: 0.25, maxOutputTokens: 900 }
+            })
+          }
+        );
+        const data = await res.json();
+        if (!res.ok) {
+          return { ok: false, error: data?.error?.message || `HTTP ${res.status} 請求失敗` };
+        }
+        const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text).join('') || '';
+        if (!text) return { ok: false, error: 'AI 回傳內容空白，請稍後再試。' };
+        return { ok: true, text };
+      } catch (err) {
+        return { ok: false, error: `網絡連線失敗（若正在搭車經隧道，請先使用免費本地智能秒批）：${err?.message || err}` };
+      }
+    }
+
+    // ==================== 5. HEADER & BUDDY UPDATES ====================
+    const ALL_DRILL_IDS = [
+      ...TAB1_ITEMS.map((x) => x.id),
+      ...TAB2_DRILLS.map((x) => x.id),
+      ...TAB3_QUESTIONS.map((x) => x.id)
+    ];
+
+    function setBuddy(msg) {
+      const el = document.getElementById('buddyText');
+      if (el) el.textContent = msg;
+    }
+
+    function updateHeaderStats() {
+      const total = ALL_DRILL_IDS.length;
+      let mastered = 0, mistakes = 0;
+      for (const id of ALL_DRILL_IDS) {
+        const r = appState.records[id];
+        if (r && r.right > 0 && !r.inMistake) mastered++;
+        if (r && r.inMistake) mistakes++;
+      }
+      const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+      const pctEl = document.getElementById('globalPctLabel');
+      const fillEl = document.getElementById('globalProgressFill');
+      const cntEl = document.getElementById('globalCountsLabel');
+      const misEl = document.getElementById('mistakeCountLabel');
+      const misBtn = document.getElementById('btnMistakeMode');
+      const aiBtn = document.getElementById('btnAiModal');
+
+      if (pctEl) pctEl.textContent = `總掌握 ${pct}%`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (cntEl) cntEl.textContent = `${mastered} / ${total} 題過關 · 含串字訓練`;
+      if (misEl) misEl.textContent = String(mistakes);
+      if (misBtn) {
+        misBtn.className = `pill-btn ${appState.mistakeOnly ? 'red' : ''}`;
+      }
+      if (aiBtn) {
+        const hasKey = Boolean((localStorage.getItem(AI_KEY_STORAGE) || '').trim());
+        aiBtn.textContent = hasKey ? '🤖 AI Key 已就緒 ✓' : '🤖 AI Key (選填)';
+        aiBtn.className = `pill-btn ${hasKey ? 'green' : ''}`;
+      }
+      renderNavTabs();
+    }
+
+    function countMasteredIn(list) {
+      let c = 0;
+      for (const item of list) {
+        const r = appState.records[item.id];
+        if (r && r.right > 0 && !r.inMistake) c++;
+      }
+      return `${c}/${list.length}`;
+    }
+
+    function renderNavTabs() {
+      const nav = document.getElementById('mainNav');
+      if (!nav) return;
+      const tabs = [
+        { id: 'tab1', label: '⚡ 排雷 & 串字', badge: countMasteredIn(TAB1_ITEMS) },
+        { id: 'tab2', label: '🔄 句式改寫', badge: countMasteredIn(TAB2_DRILLS) },
+        { id: 'tab3', label: '📌 Citation & Summary', badge: countMasteredIn(TAB3_QUESTIONS) },
+        { id: 'tab4', label: '📋 1分鐘急救小抄', badge: '必睇' }
+      ];
+      nav.innerHTML = tabs.map((t) => `
+        <button type="button" class="tab-btn ${appState.activeTab === t.id ? 'active' : ''}" data-tab="${t.id}">
+          <span>${t.label}</span>
+          <span class="tab-badge">${t.badge}</span>
+        </button>
+      `).join('');
+      nav.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          appState.activeTab = btn.getAttribute('data-tab');
+          persistNow();
+          renderActiveTab();
+          renderNavTabs();
+        });
+      });
+    }
+
+    // ==================== 6. TAB 1: ACADEMIC STYLE & STRICT SPELLING ====================
+    function renderTab1(root) {
+      const cats = [
+        { id: 'ALL', label: '全部 (' + TAB1_ITEMS.length + ')' },
+        { id: 'phrasal', label: 'Phrasal→單字' },
+        { id: 'register', label: '口語→學術' },
+        { id: 'hedging', label: '避人稱/絕對字' },
+        { id: 'dummy', label: '假主語 It/There' },
+        { id: 'plagiarism', label: '抄襲秒判' }
+      ];
+      let pool = TAB1_ITEMS.filter((x) => {
+        if (appState.tab1.cat !== 'ALL' && x.cat !== appState.tab1.cat) return false;
+        if (appState.mistakeOnly && !appState.records[x.id]?.inMistake) return false;
+        return true;
+      });
+      const safeIdx = pool.length === 0 ? 0 : Math.min(appState.tab1.idx, pool.length - 1);
+      const item = pool[safeIdx];
+      const inputMode = appState.tab1.inputMode || 'mc';
+
+      let html = `
+        <div class="card">
+          <div class="flex-between">
+            <div>
+              <h2 class="section-title">⚡ Tab 1：學術排雷 & 必背串字特訓（無字典考試專用）</h2>
+              <p class="small-muted">搭車揀「📱 2秒秒選」單手狂刷；坐定或考前轉「⌨️ 嚴格串字輸入」，確保每個字母都串得啱！</p>
+            </div>
+            <div class="chip-row">
+              <button type="button" class="pill-btn ${inputMode === 'mc' ? 'active' : ''}" id="t1ModeMc">📱 搭車 2 秒揀</button>
+              <button type="button" class="pill-btn ${inputMode === 'type' ? 'active' : ''}" id="t1ModeType">⌨️ 嚴格串字輸入</button>
+            </div>
+          </div>
+          <div class="chip-row mt-3">
+            ${cats.map((c) => `<button type="button" class="pill-btn ${appState.tab1.cat === c.id ? 'active' : ''}" data-t1cat="${c.id}">${c.label}</button>`).join('')}
+          </div>
+        </div>
+      `;
+
+      if (!item) {
+        html += `
+          <div class="card" style="text-align:center;padding:30px;">
+            <div style="font-size:34px;">🎉</div>
+            <h3>呢個分類暫時無錯題！</h3>
+            <p class="small-muted">關閉右上角「📌 錯題特訓」即可繼續刷全部題目。</p>
+            <button type="button" id="t1ExitMistake" class="primary-btn mt-3">返去全部題目</button>
+          </div>
+        `;
+        root.innerHTML = html;
+        bindTab1Common(root, pool);
+        const exitBtn = document.getElementById('t1ExitMistake');
+        if (exitBtn) exitBtn.onclick = () => { appState.mistakeOnly = false; updateHeaderStats(); renderActiveTab(); };
+        return;
+      }
+
+      const ev = appState.tab1.evals[item.id] || null;
+      const draftVal = appState.tab1.drafts[item.id] || '';
+      const rec = appState.records[item.id];
+      const mcList = item.isJudgment
+        ? item.mcOptions
+        : getStableOptions(item);
+
+      html += `
+        <div class="card">
+          <div class="flex-between">
+            <div class="chip-row">
+              <span class="pill-btn active" style="font-size:11px;">${escapeHtml(item.catZh)}</span>
+              <span class="small-muted">第 ${safeIdx + 1} / ${pool.length} 題</span>
+              ${rec?.inMistake ? '<span class="pill-btn red" style="font-size:11px;">📌 錯題本內</span>' : ''}
+            </div>
+            <button type="button" id="t1RetryBtn" class="pill-btn">🔄 重做此題</button>
+          </div>
+
+          <div class="muted-box mt-3">
+            <div style="font-size:16px;font-weight:700;line-height:1.55;">${item.promptEn}</div>
+            <div class="mt-2" style="font-size:13px;font-weight:700;color:var(--accent);">🇭🇰 中文輔助：${escapeHtml(item.promptZh)}</div>
+          </div>
+
+          ${inputMode === 'mc' ? `
+            <div class="mt-3">
+              ${mcList.map((opt, idx) => {
+                const letChar = ['A', 'B', 'C', 'D'][idx];
+                const isTarget = item.isJudgment ? idx === item.correctMcIdx : normAlpha(opt) === normAlpha(item.targetWord);
+                let cls = '';
+                if (ev && ev.mode === 'mc') {
+                  if (isTarget) cls = 'correct';
+                  else if (ev.chosenIdx === idx) cls = 'wrong';
+                }
+                return `
+                  <button type="button" class="choice-btn ${cls}" ${ev && ev.mode === 'mc' ? 'disabled' : ''} data-mc="${idx}">
+                    <span class="letter-tag">${letChar}</span>
+                    <span>${escapeHtml(opt)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          ` : `
+            <div class="mt-3">
+              <div class="flex-between">
+                <label style="font-size:13px;font-weight:800;">✍️ 閉卷串字默寫（請直接輸入正確英文詞彙／表達）：</label>
+                <button type="button" id="t1HintBtn" class="pill-btn amber">👀 字母骨架提示</button>
+              </div>
+              <div id="t1HintBox" class="warn-box mt-2" style="display:none;">
+                🔤 拼寫結構提示：<code>${escapeHtml(item.spellingHint)}</code>
+              </div>
+              <form id="t1TypeForm" class="mt-2" style="display:flex;gap:8px;flex-wrap:wrap;">
+                <input type="text" id="t1TypeInput" class="text-input" style="flex:1;min-width:200px;" value="${escapeHtml(draftVal)}" placeholder="輸入完整英文單字或修正寫法..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" />
+                <button type="submit" class="primary-btn">批改串字</button>
+              </form>
+              ${ev && ev.mode === 'type' ? `
+                <div class="mt-3">
+                  <div class="${ev.passed ? 'green-box' : 'red-box'}">
+                    <strong>${ev.passed ? '✅ 串字完全正確！閉卷考試穩穩拎分！' : `❌ 串字有誤（吻合度 ${ev.diff.acc}%）— 已自動加入錯題本`}</strong>
+                    <div class="mt-2 small-muted">你打嘅字母（紅線＝多/錯字）：</div>
+                    <div class="diff-line">${ev.diff.userHtml || '<i>(空白)</i>'}</div>
+                    <div class="mt-2 small-muted">標準串字（黃底＝漏咗／寫錯嘅字母）：</div>
+                    <div class="diff-line">${ev.diff.targetHtml}</div>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `}
+
+          ${ev ? `
+            <div class="soft-box mt-3">
+              <div style="font-size:13px;font-weight:800;color:var(--accent);">🎓 中文重點教學 & 標準答案：</div>
+              <div class="mt-2" style="font-size:13px;"><strong>標準答案：</strong><code>${escapeHtml(item.targetWord)}</code>${item.accepted.length > 1 ? `（亦可寫：${item.accepted.slice(1).map(escapeHtml).join(' / ')}）` : ''}</div>
+              <div class="mt-2" style="font-size:13px;"><strong>解說：</strong>${escapeHtml(item.tipZh)}</div>
+              <div class="mt-2" style="font-size:13px;"><strong>完整示範句：</strong>${escapeHtml(item.exampleEn)}</div>
+            </div>
+          ` : ''}
+
+          <div class="flex-between mt-4" style="padding-top:10px;border-top:1px solid var(--border);">
+            <button type="button" id="t1Prev" class="secondary-btn">← 上一題</button>
+            <button type="button" id="t1Next" class="primary-btn">下一題 →</button>
+          </div>
+        </div>
+      `;
+
+      root.innerHTML = html;
+      bindTab1Common(root, pool, item, mcList);
+    }
+
+    function getStableOptions(item) {
+      const combined = [item.targetWord, ...(item.distractors || [])];
+      // deterministic rotation by char code sum so option order feels natural but stays fixed across tabs
+      let hash = 0;
+      for (const ch of item.id) hash += ch.charCodeAt(0);
+      const out = combined.slice();
+      for (let i = out.length - 1; i > 0; i--) {
+        const j = (hash + i * 7) % (i + 1);
+        [out[i], out[j]] = [out[j], out[i]];
+      }
+      return out;
+    }
+
+    function bindTab1Common(root, pool, item, mcList) {
+      const btnMc = document.getElementById('t1ModeMc');
+      const btnType = document.getElementById('t1ModeType');
+      if (btnMc) btnMc.onclick = () => { appState.tab1.inputMode = 'mc'; persistNow(); renderActiveTab(); };
+      if (btnType) btnType.onclick = () => { appState.tab1.inputMode = 'type'; persistNow(); renderActiveTab(); };
+
+      root.querySelectorAll('[data-t1cat]').forEach((b) => {
+        b.onclick = () => {
+          appState.tab1.cat = b.getAttribute('data-t1cat');
+          appState.tab1.idx = 0;
+          persistNow();
+          renderActiveTab();
+        };
+      });
+
+      if (!item) return;
+
+      const prevBtn = document.getElementById('t1Prev');
+      const nextBtn = document.getElementById('t1Next');
+      if (prevBtn) prevBtn.onclick = () => { appState.tab1.idx = (Math.min(appState.tab1.idx, pool.length - 1) - 1 + pool.length) % pool.length; persistNow(); renderActiveTab(); };
+      if (nextBtn) nextBtn.onclick = () => { appState.tab1.idx = (Math.min(appState.tab1.idx, pool.length - 1) + 1) % pool.length; persistNow(); renderActiveTab(); };
+
+      const retryBtn = document.getElementById('t1RetryBtn');
+      if (retryBtn) retryBtn.onclick = () => {
+        delete appState.tab1.evals[item.id];
+        delete appState.tab1.drafts[item.id];
+        persistNow();
+        renderActiveTab();
+      };
+
+      const hintBtn = document.getElementById('t1HintBtn');
+      const hintBox = document.getElementById('t1HintBox');
+      if (hintBtn && hintBox) {
+        hintBtn.onclick = () => {
+          hintBox.style.display = hintBox.style.display === 'none' ? 'block' : 'none';
+        };
+      }
+
+      root.querySelectorAll('[data-mc]').forEach((btn) => {
+        btn.onclick = () => {
+          const idx = Number(btn.getAttribute('data-mc'));
+          const isOk = item.isJudgment
+            ? idx === item.correctMcIdx
+            : normAlpha(mcList[idx]) === normAlpha(item.targetWord);
+          appState.tab1.evals[item.id] = { mode: 'mc', chosenIdx: idx, passed: isOk };
+          recordPractice(item.id, isOk, mcList[idx]);
+          setBuddy(isOk ? '🔥 秒殺！答啱晒！考前唔好停，試下轉「嚴格串字輸入」確定埋啲字母拼法！' : '💡 唔緊要！睇清楚下面個學術陷阱點解，系統已自動幫你記低呢題入錯題本。');
+          renderActiveTab();
+        };
+      });
+
+      const typeInput = document.getElementById('t1TypeInput');
+      if (typeInput) {
+        typeInput.oninput = (e) => {
+          appState.tab1.drafts[item.id] = e.target.value;
+          persistDebounced();
+        };
+      }
+
+      const typeForm = document.getElementById('t1TypeForm');
+      if (typeForm) {
+        typeForm.onsubmit = (e) => {
+          e.preventDefault();
+          const val = (appState.tab1.drafts[item.id] || '').trim();
+          if (!val) return;
+          const nv = normAlpha(val);
+          let bestDiff = diffCharsHtml(val, item.targetWord);
+          let isExact = item.accepted.some((acc) => normAlpha(acc) === nv);
+          if (!isExact) {
+            for (const acc of item.accepted) {
+              const d = diffCharsHtml(val, acc);
+              if (d.acc > bestDiff.acc) bestDiff = d;
+            }
+          }
+          appState.tab1.evals[item.id] = { mode: 'type', passed: isExact, diff: bestDiff };
+          recordPractice(item.id, isExact, val);
+          setBuddy(isExact ? '👏 串字 100% 精準！閉卷無字典都難你唔倒！' : '🔎 串字有少少錯字母！睇紅綠格對照邊個字母串錯，再按「🔄 重做此題」手打多一次就一定記得！');
+          renderActiveTab();
+        };
+      }
+    }
+
+    // ==================== 7. TAB 2: PARAPHRASING & AI GRADER ====================
+    function renderTab2(root) {
+      let pool = TAB2_DRILLS.filter((d) => !appState.mistakeOnly || appState.records[d.id]?.inMistake);
+      const safeIdx = pool.length === 0 ? 0 : Math.min(appState.tab2.idx, pool.length - 1);
+      const drill = pool[safeIdx];
+      const mode = appState.tab2.mode || 'chips';
+
+      let html = `
+        <div class="card">
+          <div class="flex-between">
+            <div>
+              <h2 class="section-title">🔄 Tab 2：句式改寫 × 同義詞聯動（防抄襲核心訓練）</h2>
+              <p class="small-muted">Tutorial 5 警告「只換兩個字係 ❌ Too similar」！練熟主動轉被動＋倒轉從句＋詞性轉換，即刻拿 CILO 3 高分。</p>
+            </div>
+            <div class="chip-row">
+              <button type="button" id="t2ModeChips" class="pill-btn ${mode === 'chips' ? 'active' : ''}">🧩 搭車詞塊排序</button>
+              <button type="button" id="t2ModeFree" class="pill-btn ${mode === 'free' ? 'active' : ''}">✍️ 自由改寫＋AI批改</button>
+            </div>
+          </div>
+          ${pool.length > 0 ? `
+            <div class="chip-row mt-3">
+              ${pool.map((d, i) => `<button type="button" class="pill-btn ${i === safeIdx ? 'active' : ''}" data-t2jump="${i}">Q${i + 1}</button>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      if (!drill) {
+        html += `<div class="card" style="text-align:center;padding:30px;"><div style="font-size:34px;">🎯</div><h3>錯題本入面暫時無改寫題！</h3><button type="button" id="t2ExitMistake" class="primary-btn mt-3">顯示全部改寫題</button></div>`;
+        root.innerHTML = html;
+        const ex = document.getElementById('t2ExitMistake');
+        if (ex) ex.onclick = () => { appState.mistakeOnly = false; updateHeaderStats(); renderActiveTab(); };
+        bindTab2ModeBtns();
+        return;
+      }
+
+      const chosen = appState.tab2.chipSel[drill.id] || [];
+      const draft = appState.tab2.drafts[drill.id] || '';
+      const ev = appState.tab2.evals[drill.id] || null;
+      const aiText = appState.tab2.aiResults[drill.id] || '';
+      const shuffledChips = getDeterministicChips(drill);
+
+      html += `
+        <div class="card">
+          <div class="flex-between">
+            <span class="pill-btn active" style="font-size:11px;">${escapeHtml(drill.tag)}</span>
+            <button type="button" id="t2Retry" class="pill-btn">🔄 重設此題</button>
+          </div>
+
+          <div class="muted-box mt-3">
+            <div class="small-muted" style="font-weight:800;">📄 原句（切勿照抄結構！）：</div>
+            <div style="font-size:15px;font-weight:700;margin-top:4px;">${escapeHtml(drill.originalEn)}</div>
+            <div class="mt-2" style="font-size:13px;color:var(--accent);font-weight:700;">🇭🇰 中文意思＆改寫秘訣：${escapeHtml(drill.meaningZh)}</div>
+          </div>
+
+          ${mode === 'chips' ? `
+            <div class="mt-3">
+              <div style="font-size:13px;font-weight:800;">🧩 搭車單手版：順次序點擊以下詞塊，拼出高分改寫句（主動轉被動／倒轉從句）：</div>
+              <div class="muted-box mt-2" style="min-height:58px;border:2px dashed var(--border-strong);display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                ${chosen.length === 0 ? '<span class="small-muted">點擊下方詞塊加入造句列...</span>' : chosen.map((c, idx) => `<button type="button" class="word-chip selected" data-t2rm="${idx}">${escapeHtml(c)} ✕</button>`).join('')}
+              </div>
+              <div class="chip-row mt-2">
+                ${shuffledChips.map((c) => `<button type="button" class="word-chip" ${chosen.includes(c) ? 'disabled' : ''} data-t2add="${escapeHtml(c)}">+ ${escapeHtml(c)}</button>`).join('')}
+              </div>
+              <div class="chip-row mt-3">
+                <button type="button" id="t2CheckChips" class="primary-btn" ${chosen.length === 0 ? 'disabled' : ''}>核對改寫順序</button>
+                <button type="button" id="t2ClearChips" class="secondary-btn">清空重排</button>
+              </div>
+            </div>
+          ` : `
+            <div class="mt-3">
+              <label style="display:block;font-size:13px;font-weight:800;">✍️ 自由輸入改寫句（會即時檢查：防抄襲重疊率 % ＋ 學術禁字紅燈 ＋ 被動/從句偵測 ＋ 拼寫 Diff）：</label>
+              <textarea id="t2FreeInput" class="text-area mt-2" rows="3" placeholder="用你自己的句式（例如被動語態 / While / Although / Owing to / Author (Year)）重寫原句..." spellcheck="false">${escapeHtml(draft)}</textarea>
+              <div class="chip-row mt-2">
+                <button type="button" id="t2CheckLocal" class="primary-btn">⚡ 本地智能秒批（離線可用）</button>
+                <button type="button" id="t2CheckAi" class="ai-btn">🤖 呼叫 Gemini AI 按 Rubric 評分</button>
+              </div>
+            </div>
+          `}
+
+          ${ev ? `
+            <div class="mt-3">
+              ${ev.mode === 'chips' ? `
+                <div class="${ev.passed ? 'green-box' : 'red-box'}">
+                  <strong>${ev.passed ? '✅ 改寫架構 100% 順晒！' : '❌ 次序未完全對啱，睇睇下方示範句再調順序！'}</strong>
+                </div>
+              ` : `
+                <div class="soft-box">
+                  <div class="flex-between">
+                    <strong style="font-size:14px;">⚡ 本地智能診斷結果</strong>
+                    <span class="pill-btn ${ev.overlap.contentOverlapPct <= 45 && ev.overlap.copiedChunks.length === 0 ? 'green' : 'red'}">
+                      原句實詞重疊率：${ev.overlap.contentOverlapPct}%（${ev.overlap.copiedChunks.length > 0 ? '⚠️ 偵測到連續4字照抄' : ev.overlap.contentOverlapPct <= 45 ? '改寫合格 ✅' : '偏高，建議再換字'})
+                    </span>
+                  </div>
+                  <div class="chip-row mt-2">
+                    <span class="pill-btn ${ev.grammar.hasPassive ? 'green' : ''}">${ev.grammar.hasPassive ? '✓ 偵測到被動語態' : '○ 未使用被動語態'}</span>
+                    <span class="pill-btn ${ev.grammar.hasClauseLead ? 'green' : ''}">${ev.grammar.hasClauseLead ? '✓ 從句/轉折放句首' : '○ 可考慮倒轉從句開頭'}</span>
+                    ${ev.grammar.hasCitation ? '<span class="pill-btn green">✓ 包含 (Year) 文內引用</span>' : ''}
+                  </div>
+                  ${ev.overlap.copiedChunks.length > 0 ? `
+                    <div class="red-box mt-2">🚨 連續 4 字以上照抄原句：<code>${ev.overlap.copiedChunks.map(escapeHtml).join(' / ')}</code> → 考試極易被扣分，請務必拆散改寫！</div>
+                  ` : ''}
+                  ${ev.flags.length > 0 ? `
+                    <div class="red-box mt-2">
+                      <strong>🚨 學術語氣紅燈警告：</strong>
+                      ${ev.flags.map((f) => `<div style="margin-top:4px;">• <strong>${escapeHtml(f.cat)}</strong>（<code>${f.words.map(escapeHtml).join(', ')}</code>）→ ${escapeHtml(f.fix)}</div>`).join('')}
+                    </div>
+                  ` : `<div class="green-box mt-2" style="padding:8px 12px;font-size:13px;">✅ 學術語氣通過！無發現縮寫、第一/二人稱、絕對詞或口語字！</div>`}
+                  <div class="mt-2 small-muted">與範文參考比對（只供參考拼寫及用字，意思啱且唔似原句即可）：</div>
+                  <div class="diff-line mt-2">${ev.wordDiff.userHtml}</div>
+                </div>
+              `}
+
+              <div class="soft-box mt-3">
+                <div style="font-size:13px;font-weight:800;color:var(--accent);">📖 滿分參考改寫 & 粵語拆解：</div>
+                <div class="mt-2" style="font-size:14px;font-weight:700;">${escapeHtml(drill.modelEn)}</div>
+                <div class="mt-2" style="font-size:13px;"><strong>改寫技巧：</strong>${escapeHtml(drill.techniqueZh)}</div>
+                <div class="mt-2" style="font-size:12px;"><strong>必背字眼：</strong>${drill.mustSynonyms.map((w) => `<span class="kbd-hint">${escapeHtml(w)}</span>`).join(' ')}</div>
+              </div>
+            </div>
+          ` : ''}
+
+          ${aiText ? `
+            <div class="purple-box mt-3">
+              <div style="font-size:13px;font-weight:800;">🤖 Gemini AI（按 CGE1000 Rubric 深度批改）：</div>
+              <div style="white-space:pre-wrap;font-size:13px;margin-top:6px;">${escapeHtml(aiText)}</div>
+            </div>
+          ` : ''}
+
+          <div class="flex-between mt-4" style="padding-top:10px;border-top:1px solid var(--border);">
+            <button type="button" id="t2Prev" class="secondary-btn">← 上一題</button>
+            <button type="button" id="t2Next" class="primary-btn">下一題 →</button>
+          </div>
+        </div>
+      `;
+
+      root.innerHTML = html;
+      bindTab2Events(root, pool, drill);
+    }
+
+    function getDeterministicChips(drill) {
+      let h = 0;
+      for (const ch of drill.id) h += ch.charCodeAt(0);
+      const arr = drill.chips.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = (h + i * 11) % (i + 1);
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function bindTab2ModeBtns() {
+      const m1 = document.getElementById('t2ModeChips');
+      const m2 = document.getElementById('t2ModeFree');
+      if (m1) m1.onclick = () => { appState.tab2.mode = 'chips'; persistNow(); renderActiveTab(); };
+      if (m2) m2.onclick = () => { appState.tab2.mode = 'free'; persistNow(); renderActiveTab(); };
+    }
+
+    function bindTab2Events(root, pool, drill) {
+      bindTab2ModeBtns();
+      root.querySelectorAll('[data-t2jump]').forEach((b) => {
+        b.onclick = () => { appState.tab2.idx = Number(b.getAttribute('data-t2jump')); persistNow(); renderActiveTab(); };
+      });
+      const prev = document.getElementById('t2Prev');
+      const next = document.getElementById('t2Next');
+      if (prev) prev.onclick = () => { appState.tab2.idx = (Math.min(appState.tab2.idx, pool.length - 1) - 1 + pool.length) % pool.length; persistNow(); renderActiveTab(); };
+      if (next) next.onclick = () => { appState.tab2.idx = (Math.min(appState.tab2.idx, pool.length - 1) + 1) % pool.length; persistNow(); renderActiveTab(); };
+
+      const retry = document.getElementById('t2Retry');
+      if (retry) retry.onclick = () => {
+        delete appState.tab2.chipSel[drill.id];
+        delete appState.tab2.drafts[drill.id];
+        delete appState.tab2.evals[drill.id];
+        delete appState.tab2.aiResults[drill.id];
+        persistNow();
+        renderActiveTab();
+      };
+
+      root.querySelectorAll('[data-t2add]').forEach((b) => {
+        b.onclick = () => {
+          const txt = b.getAttribute('data-t2add');
+          const cur = appState.tab2.chipSel[drill.id] || [];
+          appState.tab2.chipSel[drill.id] = [...cur, txt];
+          delete appState.tab2.evals[drill.id];
+          persistNow();
+          renderActiveTab();
+        };
+      });
+
+      root.querySelectorAll('[data-t2rm]').forEach((b) => {
+        b.onclick = () => {
+          const rmIdx = Number(b.getAttribute('data-t2rm'));
+          const cur = appState.tab2.chipSel[drill.id] || [];
+          appState.tab2.chipSel[drill.id] = cur.filter((_, idx) => idx !== rmIdx);
+          delete appState.tab2.evals[drill.id];
+          persistNow();
+          renderActiveTab();
+        };
+      });
+
+      const clrChips = document.getElementById('t2ClearChips');
+      if (clrChips) clrChips.onclick = () => { appState.tab2.chipSel[drill.id] = []; delete appState.tab2.evals[drill.id]; persistNow(); renderActiveTab(); };
+
+      const chkChips = document.getElementById('t2CheckChips');
+      if (chkChips) chkChips.onclick = () => {
+        const chosen = appState.tab2.chipSel[drill.id] || [];
+        const passed = norm(chosen.join(' ')) === norm(drill.chips.join(' '));
+        appState.tab2.evals[drill.id] = { mode: 'chips', passed };
+        recordPractice(drill.id, passed, chosen.join(' '));
+        setBuddy(passed ? '🔥 句式重組 100% 順！試下切去「✍️ 自由改寫」手打練拼字！' : '💪 差少少順序！望下參考句嘅句首倒轉結構再試！');
+        renderActiveTab();
+      };
+
+      const freeIn = document.getElementById('t2FreeInput');
+      if (freeIn) freeIn.oninput = (e) => { appState.tab2.drafts[drill.id] = e.target.value; persistDebounced(); };
+
+      const chkLocal = document.getElementById('t2CheckLocal');
+      if (chkLocal) chkLocal.onclick = () => {
+        const val = (appState.tab2.drafts[drill.id] || '').trim();
+        if (!val) return;
+        const flags = scanAcademicFlags(val);
+        const overlap = computeOverlapStats(val, drill.originalEn);
+        const grammar = detectSentenceGrammar(val);
+        const wordDiff = diffWordsHtml(val, drill.modelEn);
+        const passed = flags.length === 0 && overlap.copiedChunks.length === 0 && overlap.contentOverlapPct <= 50 && countWords(val) >= 6;
+        appState.tab2.evals[drill.id] = { mode: 'free', passed, flags, overlap, grammar, wordDiff };
+        recordPractice(drill.id, passed, val);
+        setBuddy(passed ? '🌟 高水準學術改寫！重疊率低又無紅燈禁字，穩守 A-Range！' : '🔎 留意上方學術紅燈或重疊率警示，改走照抄位再批多一次！');
+        renderActiveTab();
+      };
+
+      const chkAi = document.getElementById('t2CheckAi');
+      if (chkAi) chkAi.onclick = async () => {
+        const val = (appState.tab2.drafts[drill.id] || '').trim();
+        if (!val) return;
+        chkAi.disabled = true;
+        chkAi.textContent = '🤖 AI 批改中...';
+        const res = await callGeminiRubricGrader({
+          taskTitle: `Sentence Paraphrase (${drill.tag})`,
+          originalText: drill.originalEn,
+          userText: val,
+          expectedGuide: drill.modelEn,
+          isSummary: false
+        });
+        appState.tab2.aiResults[drill.id] = res.ok ? res.text : '⚠️ ' + res.error;
+        persistNow();
+        renderActiveTab();
+      };
+    }
+
+    // ==================== 8. TAB 3: CITATION, LINKING WORDS & 150-WORD SUMMARY LAB ====================
+    function renderTab3(root) {
+      const subFilters = [
+        { id: 'ALL', label: '全部 (' + TAB3_QUESTIONS.length + ')' },
+        { id: 'tense', label: '時態陷阱' },
+        { id: 'format', label: 'Citation格式' },
+        { id: 'linking', label: '連接詞快刷' }
+      ];
+      let pool = TAB3_QUESTIONS.filter((q) => {
+        if (appState.tab3.subFilter !== 'ALL' && q.subType !== appState.tab3.subFilter) return false;
+        if (appState.mistakeOnly && !appState.records[q.id]?.inMistake) return false;
+        return true;
+      });
+      const safeIdx = pool.length === 0 ? 0 : Math.min(appState.tab3.idx, pool.length - 1);
+      const q = pool[safeIdx];
+      const inputMode = appState.tab3.inputMode || 'mc';
+
+      let html = `
+        <div class="card">
+          <div class="flex-between">
+            <div>
+              <h2 class="section-title">📌 Tab 3：In-text Citation 時態陷阱 ＋ 連接詞快刷</h2>
+              <p class="small-muted">APA 引用三大時態（觀點現在式／數據過去式／持續研究完成式）＋ 轉折遞進連接詞串字！</p>
+            </div>
+            <div class="chip-row">
+              <button type="button" id="t3ModeMc" class="pill-btn ${inputMode === 'mc' ? 'active' : ''}">📱 秒選模式</button>
+              <button type="button" id="t3ModeType" class="pill-btn ${inputMode === 'type' ? 'active' : ''}">⌨️ 串字默寫</button>
+            </div>
+          </div>
+          <div class="chip-row mt-3">
+            ${subFilters.map((f) => `<button type="button" class="pill-btn ${appState.tab3.subFilter === f.id ? 'active' : ''}" data-t3sub="${f.id}">${f.label}</button>`).join('')}
+          </div>
+        </div>
+      `;
+
+      if (q) {
+        const ev = appState.tab3.evals[q.id] || null;
+        const draft = appState.tab3.drafts[q.id] || '';
+        html += `
+          <div class="card">
+            <div class="flex-between">
+              <div class="chip-row">
+                <span class="pill-btn active" style="font-size:11px;">${escapeHtml(q.subTypeZh)}</span>
+                <span class="small-muted">第 ${safeIdx + 1} / ${pool.length} 題</span>
+              </div>
+              <button type="button" id="t3Retry" class="pill-btn">🔄 重做此題</button>
+            </div>
+            <div class="muted-box mt-3">
+              <div style="font-size:16px;font-weight:700;">${escapeHtml(q.promptEn)}</div>
+              <div class="mt-2" style="font-size:13px;font-weight:700;color:var(--accent);">🇭🇰 ${escapeHtml(q.promptZh)}</div>
+            </div>
+
+            ${inputMode === 'mc' ? `
+              <div class="mt-3">
+                ${q.options.map((opt, idx) => {
+                  let cls = '';
+                  if (ev && ev.mode === 'mc') {
+                    if (idx === q.correctOpt) cls = 'correct';
+                    else if (ev.chosenIdx === idx) cls = 'wrong';
+                  }
+                  return `<button type="button" class="choice-btn ${cls}" ${ev && ev.mode === 'mc' ? 'disabled' : ''} data-t3mc="${idx}"><span class="letter-tag">${['A','B','C','D'][idx]}</span><span>${escapeHtml(opt)}</span></button>`;
+                }).join('')}
+              </div>
+            ` : `
+              <div class="mt-3">
+                <div class="flex-between">
+                  <label style="font-size:13px;font-weight:800;">✍️ 閉卷串字（留意動詞時態詞尾 -s / -ed / 連接詞拼法！）：</label>
+                  <button type="button" id="t3HintBtn" class="pill-btn amber">👀 拼寫提示</button>
+                </div>
+                <div id="t3HintBox" class="warn-box mt-2" style="display:none;">🔤 <code>${escapeHtml(q.spellingHint)}</code></div>
+                <form id="t3TypeForm" class="mt-2" style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <input type="text" id="t3TypeInput" class="text-input" style="flex:1;min-width:200px;" value="${escapeHtml(draft)}" placeholder="輸入正確英文單字／引用格式..." autocomplete="off" spellcheck="false" />
+                  <button type="submit" class="primary-btn">批改串字</button>
+                </form>
+                ${ev && ev.mode === 'type' ? `
+                  <div class="mt-3 ${ev.passed ? 'green-box' : 'red-box'}">
+                    <strong>${ev.passed ? '✅ 串字同用法全中！' : `❌ 未完全正確（吻合度 ${ev.diff.acc}%）`}</strong>
+                    <div class="diff-line mt-2">${ev.diff.userHtml || '<i>(空白)</i>'}</div>
+                    <div class="diff-line mt-2">${ev.diff.targetHtml}</div>
+                  </div>
+                ` : ''}
+              </div>
+            `}
+
+            ${ev ? `
+              <div class="soft-box mt-3" style="font-size:13px;">
+                <div><strong>答案：</strong><code>${escapeHtml(q.targetWord)}</code></div>
+                <div class="mt-2">${escapeHtml(q.tipZh)}</div>
+              </div>
+            ` : ''}
+
+            <div class="flex-between mt-4" style="padding-top:10px;border-top:1px solid var(--border);">
+              <button type="button" id="t3Prev" class="secondary-btn">← 上一題</button>
+              <button type="button" id="t3Next" class="primary-btn">下一題 →</button>
+            </div>
+          </div>
+        `;
+      }
+
+      // Mini 150-Word Summary Writing Sandbox (Tutorial 5 Task 5)
+      const sDraft = appState.tab3.summaryDraft || '';
+      const wCount = countWords(sDraft);
+      const inRange = wCount >= 120 && wCount <= 180;
+      const wordPillClass = wCount === 0 ? '' : inRange ? 'green' : 'amber';
+      const sLocal = appState.tab3.summaryLocalEval;
+      const sAi = appState.tab3.summaryAiEval || '';
+
+      html += `
+        <div class="card">
+          <div class="flex-between">
+            <div>
+              <h2 class="section-title">📝 150 字 Summary 模擬實戰（Tutorial 5 Task 5 原題）</h2>
+              <p class="small-muted">${escapeHtml(SUMMARY_PASSAGE_AI.title)} — A Range 嚴格要求 <strong>120–180 字</strong>（150 ± 20%）、無 Reference List、必須用自己語言＋連接詞＋文內引用！</p>
+            </div>
+            <span id="summaryWordPill" class="pill-btn ${wordPillClass}">字數統計：${wCount} 字 ${inRange ? '✅ (120–180達標)' : wCount > 180 ? '⚠️ 超出180字' : wCount > 0 ? '⚠️ 未夠120字' : ''}</span>
+          </div>
+
+          <div class="chip-row mt-3">
+            <button type="button" id="btnToggleIdeas" class="pill-btn ${appState.tab3.showMainIdeas ? 'active' : ''}">💡 睇 6 段中文主旨拆解</button>
+            <button type="button" id="btnTogglePassage" class="pill-btn ${appState.tab3.showPassage ? 'active' : ''}">📄 展開 582 字原文對照</button>
+            <button type="button" id="btnToggleModelSum" class="pill-btn ${appState.tab3.showModelSummary ? 'active' : ''}">⭐ 睇官方 140 字滿分範文</button>
+          </div>
+
+          ${appState.tab3.showMainIdeas ? `
+            <div class="soft-box mt-3" style="font-size:13px;">
+              ${SUMMARY_PASSAGE_AI.paragraphs.map((p) => `<div style="margin-bottom:6px;"><strong>${escapeHtml(p.label)}：</strong>${escapeHtml(p.mainIdeaZh)}</div>`).join('')}
+            </div>
+          ` : ''}
+
+          ${appState.tab3.showPassage ? `
+            <div class="muted-box mt-3" style="max-height:260px;overflow-y:auto;font-size:13px;white-space:pre-line;">
+              ${SUMMARY_PASSAGE_AI.paragraphs.map((p) => `<strong>${escapeHtml(p.label)}</strong>\n${escapeHtml(p.text)}`).join('\n\n')}
+            </div>
+          ` : ''}
+
+          <textarea id="summarySandboxInput" class="text-area mt-3" rows="6" placeholder="練習寫 120–180 字 Summary（例：According to the article, artificial intelligence is increasingly...）" spellcheck="false">${escapeHtml(sDraft)}</textarea>
+
+          <div class="chip-row mt-2">
+            <button type="button" id="btnEvalSummaryLocal" class="primary-btn">⚡ 本地 CILO Rubric 秒批</button>
+            <button type="button" id="btnEvalSummaryAi" class="ai-btn">🤖 呼叫 Gemini AI 逐字批改 150 字 Summary</button>
+          </div>
+
+          ${sLocal ? `
+            <div class="soft-box mt-3" style="font-size:13px;">
+              <strong>📊 本地 Rubric 快檢：</strong>
+              <div class="chip-row mt-2">
+                <span class="pill-btn ${sLocal.words >= 120 && sLocal.words <= 180 ? 'green' : 'red'}">字數：${sLocal.words} 字（${sLocal.words >= 120 && sLocal.words <= 180 ? 'A-range 120–180' : '超出 120–180 範圍'}）</span>
+                <span class="pill-btn ${sLocal.overlap.copiedChunks.length === 0 ? 'green' : 'red'}">防抄襲：${sLocal.overlap.copiedChunks.length} 個 4字照抄片段</span>
+                <span class="pill-btn ${sLocal.flags.length === 0 ? 'green' : 'red'}">學術禁字：${sLocal.flags.length} 處</span>
+                <span class="pill-btn ${sLocal.cohesiveCount >= 3 ? 'green' : 'amber'}">連接詞數：${sLocal.cohesiveCount} 個</span>
+              </div>
+              <div class="mt-2"><strong>主旨要點覆蓋 (${sLocal.coveredCount}/${SUMMARY_PASSAGE_AI.expectedThemes.length})：</strong>
+                <div class="chip-row mt-2">
+                  ${sLocal.themes.map((t) => `<span class="pill-btn ${t.hit ? 'green' : 'red'}" style="font-size:11px;">${t.hit ? '✓' : '✕'} ${escapeHtml(t.label)}</span>`).join('')}
+                </div>
+              </div>
+              ${sLocal.overlap.copiedChunks.length > 0 ? `<div class="red-box mt-2">🚨 照抄原文片段：<code>${sLocal.overlap.copiedChunks.map(escapeHtml).join(' / ')}</code></div>` : ''}
+              ${sLocal.flags.length > 0 ? `<div class="red-box mt-2">${sLocal.flags.map((f) => `<div>• <strong>${escapeHtml(f.cat)}</strong> (<code>${f.words.map(escapeHtml).join(', ')}</code>) → ${escapeHtml(f.fix)}</div>`).join('')}</div>` : ''}
+            </div>
+          ` : ''}
+
+          ${sAi ? `<div class="purple-box mt-3"><div style="font-weight:800;font-size:13px;">🤖 Gemini AI Rubric 詳細評語：</div><div style="white-space:pre-wrap;font-size:13px;margin-top:6px;">${escapeHtml(sAi)}</div></div>` : ''}
+
+          ${appState.tab3.showModelSummary ? `
+            <div class="green-box mt-3" style="font-size:13px;">
+              <strong>⭐ Tutorial 5 官方 140 字參考 Summary（已加開頭 Citation 示範）：</strong>
+              <p style="margin:6px 0 0;line-height:1.7;">${escapeHtml(SUMMARY_PASSAGE_AI.sampleSummary)}</p>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      root.innerHTML = html;
+      bindTab3Events(root, pool, q);
+    }
+
+    function bindTab3Events(root, pool, q) {
+      const m1 = document.getElementById('t3ModeMc');
+      const m2 = document.getElementById('t3ModeType');
+      if (m1) m1.onclick = () => { appState.tab3.inputMode = 'mc'; persistNow(); renderActiveTab(); };
+      if (m2) m2.onclick = () => { appState.tab3.inputMode = 'type'; persistNow(); renderActiveTab(); };
+
+      root.querySelectorAll('[data-t3sub]').forEach((b) => {
+        b.onclick = () => { appState.tab3.subFilter = b.getAttribute('data-t3sub'); appState.tab3.idx = 0; persistNow(); renderActiveTab(); };
+      });
+
+      if (q) {
+        const prev = document.getElementById('t3Prev');
+        const next = document.getElementById('t3Next');
+        if (prev) prev.onclick = () => { appState.tab3.idx = (Math.min(appState.tab3.idx, pool.length - 1) - 1 + pool.length) % pool.length; persistNow(); renderActiveTab(); };
+        if (next) next.onclick = () => { appState.tab3.idx = (Math.min(appState.tab3.idx, pool.length - 1) + 1) % pool.length; persistNow(); renderActiveTab(); };
+
+        const retry = document.getElementById('t3Retry');
+        if (retry) retry.onclick = () => { delete appState.tab3.evals[q.id]; delete appState.tab3.drafts[q.id]; persistNow(); renderActiveTab(); };
+
+        const hb = document.getElementById('t3HintBtn');
+        const hbox = document.getElementById('t3HintBox');
+        if (hb && hbox) hb.onclick = () => { hbox.style.display = hbox.style.display === 'none' ? 'block' : 'none'; };
+
+        root.querySelectorAll('[data-t3mc]').forEach((b) => {
+          b.onclick = () => {
+            const idx = Number(b.getAttribute('data-t3mc'));
+            const ok = idx === q.correctOpt;
+            appState.tab3.evals[q.id] = { mode: 'mc', chosenIdx: idx, passed: ok };
+            recordPractice(q.id, ok, q.options[idx]);
+            setBuddy(ok ? '⚡ 時態同連接詞一擊即中！記得轉「⌨️ 串字默寫」試吓串唔串得出！' : '📌 留意時態線索：理論＝Present，數據結果＝Past，至今延續＝Present Perfect！');
+            renderActiveTab();
+          };
+        });
+
+        const t3In = document.getElementById('t3TypeInput');
+        if (t3In) t3In.oninput = (e) => { appState.tab3.drafts[q.id] = e.target.value; persistDebounced(); };
+        const t3Form = document.getElementById('t3TypeForm');
+        if (t3Form) t3Form.onsubmit = (e) => {
+          e.preventDefault();
+          const val = (appState.tab3.drafts[q.id] || '').trim();
+          if (!val) return;
+          const nv = norm(val);
+          const ok = q.accepted.some((a) => norm(a) === nv);
+          let bestDiff = diffCharsHtml(val, q.targetWord);
+          if (!ok) {
+            for (const a of q.accepted) {
+              const d = diffCharsHtml(val, a);
+              if (d.acc > bestDiff.acc) bestDiff = d;
+            }
+          }
+          appState.tab3.evals[q.id] = { mode: 'type', passed: ok, diff: bestDiff };
+          recordPractice(q.id, ok, val);
+          setBuddy(ok ? '🔥 串字全對！考試手寫 Citation 同連接詞無問題啦！' : '🔎 串字有少少錯！睇清楚紅綠字母對比再重試！');
+          renderActiveTab();
+        };
+      }
+
+      // Summary Sandbox bindings
+      const bIdeas = document.getElementById('btnToggleIdeas');
+      const bPas = document.getElementById('btnTogglePassage');
+      const bMod = document.getElementById('btnToggleModelSum');
+      if (bIdeas) bIdeas.onclick = () => { appState.tab3.showMainIdeas = !appState.tab3.showMainIdeas; persistNow(); renderActiveTab(); };
+      if (bPas) bPas.onclick = () => { appState.tab3.showPassage = !appState.tab3.showPassage; persistNow(); renderActiveTab(); };
+      if (bMod) bMod.onclick = () => { appState.tab3.showModelSummary = !appState.tab3.showModelSummary; persistNow(); renderActiveTab(); };
+
+      const sumIn = document.getElementById('summarySandboxInput');
+      if (sumIn) {
+        sumIn.oninput = (e) => {
+          appState.tab3.summaryDraft = e.target.value;
+          const wc = countWords(e.target.value);
+          const ok = wc >= 120 && wc <= 180;
+          const pill = document.getElementById('summaryWordPill');
+          if (pill) {
+            pill.className = 'pill-btn ' + (wc === 0 ? '' : ok ? 'green' : 'amber');
+            pill.textContent = `字數統計：${wc} 字 ${ok ? '✅ (120–180達標)' : wc > 180 ? '⚠️ 超出180字' : wc > 0 ? '⚠️ 未夠120字' : ''}`;
+          }
+          persistDebounced();
+        };
+      }
+
+      const bLocSum = document.getElementById('btnEvalSummaryLocal');
+      if (bLocSum) bLocSum.onclick = () => {
+        const text = (appState.tab3.summaryDraft || '').trim();
+        if (!text) return;
+        const origAll = SUMMARY_PASSAGE_AI.paragraphs.map((p) => p.text).join(' ');
+        const words = countWords(text);
+        const flags = scanAcademicFlags(text);
+        const overlap = computeOverlapStats(text, origAll);
+        const low = text.toLowerCase();
+        const cohesiveList = ['however', 'although', 'while', 'whereas', 'despite', 'furthermore', 'moreover', 'in addition', 'consequently', 'therefore', 'as a result', 'nevertheless'];
+        const cohesiveCount = cohesiveList.filter((c) => new RegExp(`\\b${c}\\b`, 'i').test(low)).length;
+        const themes = SUMMARY_PASSAGE_AI.expectedThemes.map((th) => ({
+          label: th.label,
+          hit: th.kws.some((k) => low.includes(k))
+        }));
+        const coveredCount = themes.filter((t) => t.hit).length;
+        appState.tab3.summaryLocalEval = { words, flags, overlap, cohesiveCount, themes, coveredCount };
+        persistNow();
+        renderActiveTab();
+      };
+
+      const bAiSum = document.getElementById('btnEvalSummaryAi');
+      if (bAiSum) bAiSum.onclick = async () => {
+        const text = (appState.tab3.summaryDraft || '').trim();
+        if (!text) return;
+        bAiSum.disabled = true;
+        bAiSum.textContent = '🤖 AI 批改緊份 Summary...';
+        const origAll = SUMMARY_PASSAGE_AI.paragraphs.map((p) => p.text).join(' ');
+        const res = await callGeminiRubricGrader({
+          taskTitle: 'CGE1000 150-Word Summary Writing (AI in Higher Education)',
+          originalText: origAll,
+          userText: text,
+          expectedGuide: SUMMARY_PASSAGE_AI.sampleSummary,
+          isSummary: true
+        });
+        appState.tab3.summaryAiEval = res.ok ? res.text : '⚠️ ' + res.error;
+        persistNow();
+        renderActiveTab();
+      };
+    }
+
+    // ==================== 9. TAB 4: 1-MINUTE EXAM CHEAT SHEET ====================
+    function renderTab4(root) {
+      root.innerHTML = `
+        <div class="card">
+          <h2 class="section-title">📋 Tab 4：CGE1000 Assessment 3 & 4 考前 1 分鐘急救小抄</h2>
+          <p class="small-muted">閉卷 90 分鐘・無字典・Reading 11 題 (10%) + 同一篇文章寫約 150 字 Summary (20%)・<strong>無須寫 Reference List！</strong></p>
+
+          <div class="green-box mt-3" style="font-size:13px;">
+            <strong>⏱️ 90 分鐘黃金分配＋4步寫 Summary 公式（嚴控 120–180 字）：</strong>
+            <ol style="margin:6px 0 0 18px;padding:0;">
+              <li><strong>頭 25–30 分鐘（Reading 11 題）</strong>：一邊答題一邊劃低每段 <strong>Main Idea + 作者論點</strong>（順便為寫 Summary 鋪路！）。</li>
+              <li><strong>第 1 步（開頭句 · 約 25 字）</strong>：<code>According to the article / Author (Year), [文章主題＋核心結論，用 Present tense！]</code>。</li>
+              <li><strong>第 2 步（好處 / 論點 A · 約 45 字）</strong>：只寫總結，<strong>刪去所有例子（如 tutors/chatbots）與細碎數字</strong>！</li>
+              <li><strong>第 3 步（轉折 / 風險 B · 約 55 字）</strong>：用 <code>However, ... / In addition, ... / Critics also contend that ...</code> 串聯 2–3 個主要憂慮（用 <code>may / could</code> 做 Hedging）。</li>
+              <li><strong>第 4 步（結論 · 約 25 字）＋ 檢查</strong>：<code>Therefore / Consequently, ...</code> 收尾 → <strong>數準字數（120–180字）、檢查無縮寫/人稱、無照抄原句！</strong></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">📌 Citation 萬用句型 ＆ Reporting Verb 時態表（Tutorial 4 必考）</h3>
+          <div class="table-wrap mt-2">
+            <table>
+              <thead><tr><th>報告內容類別</th><th>正確時態</th><th>必背動詞（小心串字！）</th></tr></thead>
+              <tbody>
+                <tr><td><strong>觀點、理論、一般事實</strong></td><td>Present tense (現在式)</td><td><code>argues / notes / suggests / states / observes / maintains</code></td></tr>
+                <tr><td><strong>研究程序、統計數據、實驗結果</strong></td><td>Past tense (過去式)</td><td><code>examined / found / hypothesized / investigated / reported</code></td></tr>
+                <tr><td><strong>由過去延續至今之研究趨勢</strong></td><td>Present perfect (現在完成式)</td><td><code>has demonstrated / have demonstrated / have shown</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="soft-box mt-2" style="font-size:13px;">
+            <strong>✅ 安全開頭萬用模板：</strong>
+            <code>According to [Surname] (Year), ...</code> ／ <code>[Surname] (Year) argues that ...</code> ／ <code>According to the passage, ...</code>（切記唔寫作者名 First name，亦唔寫 Reference List！）
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">🚨 學術 6 大紅燈禁區 ＆ 高頻替換對照表（Lecture 4）</h3>
+          <div class="table-wrap mt-2">
+            <table>
+              <thead><tr><th>❌ 考試嚴禁口語／陷阱</th><th>✅ 高分學術替換</th><th>❌ 禁止詞／陷阱</th><th>✅ 正確替換</th></tr></thead>
+              <tbody>
+                <tr><td><code>look into</code></td><td><strong>investigate / examine</strong></td><td><code>don't / aren't</code></td><td><strong>do not / are not</strong></td></tr>
+                <tr><td><code>find out</code></td><td><strong>discover / identify</strong></td><td><code>kids</code></td><td><strong>children / adolescents</strong></td></tr>
+                <tr><td><code>go up</code></td><td><strong>increase / rise</strong></td><td><code>a lot of / lots of</code></td><td><strong>numerous / considerable</strong></td></tr>
+                <tr><td><code>back up</code></td><td><strong>support / substantiate</strong></td><td><code>a bit / really</code></td><td><strong>somewhat / extremely</strong></td></tr>
+                <tr><td><code>springing up from</code></td><td><strong>arising from</strong></td><td><code>pretty good / got</code></td><td><strong>encouraging / obtained</strong></td></tr>
+                <tr><td><code>you / I / we / everyone</code></td><td><strong>individuals / many / may</strong></td><td><code>things / big</code></td><td><strong>consequences / significant</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="warn-box mt-2">
+            <strong>⚠️ 假主語必殺陷阱：</strong> 切忌寫 <code>He is easy/hard to...</code> ❌ → 必寫 <code>It is easy/hard for him to...</code> ✅！另外 <code>news / information / research</code> 永遠係單數（<code>There is</code>），<code>many people</code> 係複數（<code>There were</code>）！
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">🔗 CILO 2 滿分連接詞武器庫</h3>
+          <div class="chip-row mt-2" style="font-size:13px;">
+            <span class="pill-btn active">轉折：However, / Nevertheless, / Although + S+V / While + S+V / Despite + N</span>
+            <span class="pill-btn active">補充：Furthermore, / In addition, / Moreover,</span>
+            <span class="pill-btn active">因果：Consequently, / Therefore, / As a result,</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderActiveTab() {
+      const root = document.getElementById('appRoot');
+      if (!root) return;
+      if (appState.activeTab === 'tab1') renderTab1(root);
+      else if (appState.activeTab === 'tab2') renderTab2(root);
+      else if (appState.activeTab === 'tab3') renderTab3(root);
+      else renderTab4(root);
+    }
+
+    // ==================== 10. MODALS, THEME, BACKUP HANDLERS ====================
+    window.closeModal = function (id) {
+      const m = document.getElementById(id);
+      if (m) m.style.display = 'none';
+    };
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', appState.theme);
+      const b = document.getElementById('btnTheme');
+      if (b) b.textContent = appState.theme === 'dark' ? '☀️ 淺色' : '🌙 深色';
+    }
+
+    function encodeCgeCode(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return 'CGE1:' + btoa(bin);
+    }
+
+    function decodeCgeCode(str) {
+      const trimmed = str.trim();
+      if (!trimmed.startsWith('CGE1:')) return { ok: false, error: '進度碼必須以 CGE1: 開頭！' };
+      try {
+        const bin = atob(trimmed.slice(5).replace(/\s+/g, ''));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const parsed = JSON.parse(new TextDecoder().decode(bytes));
+        if (!parsed || typeof parsed !== 'object' || !('records' in parsed)) {
+          return { ok: false, error: '解碼後唔似 CGE1000 備份資料，請檢查有無貼漏字元。' };
+        }
+        return { ok: true, state: deepMerge(defaultState(), parsed) };
+      } catch (e) {
+        return { ok: false, error: '無效進度碼：' + (e?.message || e) };
+      }
+    }
+
+    function initApp() {
+      applyTheme();
+      updateHeaderStats();
+      renderActiveTab();
+
+      document.getElementById('btnTheme').onclick = () => {
+        appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        persistNow();
+      };
+
+      document.getElementById('btnMistakeMode').onclick = () => {
+        appState.mistakeOnly = !appState.mistakeOnly;
+        persistNow();
+        updateHeaderStats();
+        renderActiveTab();
+      };
+
+      document.getElementById('btnAiModal').onclick = () => {
+        document.getElementById('geminiKeyInput').value = localStorage.getItem(AI_KEY_STORAGE) || '';
+        document.getElementById('geminiModelSelect').value = localStorage.getItem(AI_MODEL_STORAGE) || 'gemini-2.5-flash';
+        document.getElementById('aiModalStatus').style.display = 'none';
+        document.getElementById('aiModal').style.display = 'flex';
+      };
+
+      document.getElementById('btnSaveAiKey').onclick = () => {
+        const key = document.getElementById('geminiKeyInput').value.trim();
+        const mod = document.getElementById('geminiModelSelect').value;
+        if (key) localStorage.setItem(AI_KEY_STORAGE, key);
+        else localStorage.removeItem(AI_KEY_STORAGE);
+        localStorage.setItem(AI_MODEL_STORAGE, mod);
+        const st = document.getElementById('aiModalStatus');
+        st.className = 'green-box mt-3';
+        st.textContent = '✓ 已儲存在本機瀏覽器！去 Tab 2 或 Tab 3 寫完句子就可以撳「🤖 呼叫 Gemini AI 批改」！';
+        st.style.display = 'block';
+        updateHeaderStats();
+      };
+
+      document.getElementById('btnClearAiKey').onclick = () => {
+        localStorage.removeItem(AI_KEY_STORAGE);
+        document.getElementById('geminiKeyInput').value = '';
+        const st = document.getElementById('aiModalStatus');
+        st.className = 'warn-box mt-3';
+        st.textContent = '已清除本地 Gemini Key。本地離線智能批改仍可 100% 正常使用！';
+        st.style.display = 'block';
+        updateHeaderStats();
+      };
+
+      document.getElementById('btnTestAiKey').onclick = async () => {
+        const key = document.getElementById('geminiKeyInput').value.trim();
+        if (key) localStorage.setItem(AI_KEY_STORAGE, key);
+        localStorage.setItem(AI_MODEL_STORAGE, document.getElementById('geminiModelSelect').value);
+        const st = document.getElementById('aiModalStatus');
+        st.className = 'soft-box mt-3';
+        st.textContent = '⏳ 測試 Gemini 連線中...';
+        st.style.display = 'block';
+        const res = await callGeminiRubricGrader({
+          taskTitle: 'Connection check',
+          originalText: 'Students often rely on AI.',
+          userText: 'Many learners may depend on artificial intelligence.',
+          isSummary: false
+        });
+        st.className = res.ok ? 'green-box mt-3' : 'red-box mt-3';
+        st.textContent = res.ok ? '✅ 連線成功！Gemini API 已可正常批改你的文章與串字！' : '❌ ' + res.error;
+        updateHeaderStats();
+      };
+
+      document.getElementById('btnBackupModal').onclick = () => {
+        document.getElementById('originLabel').textContent = window.location.origin;
+        document.getElementById('copyCodeOut').style.display = 'none';
+        document.getElementById('restoreStatus').style.display = 'none';
+        document.getElementById('backupModal').style.display = 'flex';
+      };
+
+      document.getElementById('btnCopyCode').onclick = async () => {
+        const code = encodeCgeCode(appState);
+        document.getElementById('copyCodeBox').value = code;
+        document.getElementById('copyCodeOut').style.display = 'block';
+        try { await navigator.clipboard.writeText(code); } catch {}
+        const st = document.getElementById('restoreStatus');
+        st.className = 'green-box mt-2';
+        st.textContent = '✓ 已產生並嘗試複製進度碼！可直接於另一部裝置貼上還原。';
+        st.style.display = 'block';
+      };
+
+      document.getElementById('btnRestoreCode').onclick = () => {
+        const raw = document.getElementById('pasteCodeInput').value;
+        const res = decodeCgeCode(raw);
+        const st = document.getElementById('restoreStatus');
+        if (!res.ok) {
+          st.className = 'red-box mt-2';
+          st.textContent = '❌ ' + res.error;
+          st.style.display = 'block';
+          return;
+        }
+        appState = res.state;
+        persistNow();
+        applyTheme();
+        updateHeaderStats();
+        renderActiveTab();
+        st.className = 'green-box mt-2';
+        st.textContent = '✓ 成功還原溫習進度與草稿！';
+        st.style.display = 'block';
+      };
+
+      document.getElementById('btnResetAll').onclick = () => {
+        if (window.confirm('確定清空所有 CGE1000 作答與草稿紀錄嗎？')) {
+          appState = defaultState();
+          persistNow();
+          applyTheme();
+          updateHeaderStats();
+          renderActiveTab();
+          window.closeModal('backupModal');
+        }
+      };
+    }
+
+    initApp();
+  })();
+  </script>
+</body>
+</html>
